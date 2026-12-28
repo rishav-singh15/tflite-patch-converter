@@ -87,6 +87,8 @@ This checks both input hashes and Vela 5.1.0, converts three cuts × three grids
 
 The model hashes, estimated times, MACs, CPU operators and budget flags must match exactly. Memory may move a little, because Vela does not place buffers identically in every build. The comparison prints each such change as `compiler noise`. It allows 512 bytes, or up to 1% of SRAM between different platforms. For example, the recommended model came out at 1,064.5 KiB instead of 1,059.4 KiB with one ARM Linux build of the same Vela version, so a Mac may show either figure. Both are below the preferred 1,100 KiB.
 
+On an Apple Silicon Mac the same run gave 540 matching pairs, no mismatches and 1,059.38 KiB for the recommended model. One line was reported as a difference: `c396_g3_packed` in Performance mode used 1,194.23 KiB of flash instead of 1,194.75. That is 528 bytes, just over the 512-byte limit, and it is the same small flash movement as in the other rows. I left the limit as it was.
+
 To recreate the full recorded benchmark instead, set `PHOTOS` to a folder containing only `astronaut.png` and `camera.png` from scikit-image 0.26.0. The images are in the wheel under `skimage/data/`. Check their SHA-256 values against `results/validation.json`. Each photo gives two inputs, a resized image and a montage.
 
 ```bash

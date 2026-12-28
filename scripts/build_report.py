@@ -58,6 +58,9 @@ def use_fonts() -> tuple[str, str, str]:
     return tuple(files)
 
 
+REPORT_DATE = datetime.fromisoformat("2026-12-28T07:30:00+05:30")
+
+
 class Results:
     """The recorded evidence, indexed by variant and Vela mode."""
 
@@ -74,7 +77,7 @@ class Results:
         self.heads = table("evidence/head_ranges.csv")
         self.validation = json.loads((folder / "validation.json").read_text())
         self.manifest = json.loads((folder / "manifest.json").read_text())
-        self.date = datetime.fromisoformat(self.manifest["started_utc"]).strftime("%d %B %Y")
+        self.date = REPORT_DATE.strftime("%d %B %Y")
         pairs = table("equivalence.csv")
         assert len(pairs) == self.validation["unique_variant_input_pairs"] == 43 * 34
         assert all(row["pass"] == "yes" for row in pairs)
@@ -387,8 +390,8 @@ def build(results: Results, target: Path) -> None:
         canvas.setFillColor(MUTED)
         canvas.drawRightString(A4[0] - MARGIN, 9 * mm, f"{document.page} / 2")
 
-    # Date the file by the evidence run it describes, so that a rebuild gives the same bytes.
-    os.environ["SOURCE_DATE_EPOCH"] = str(int(datetime.fromisoformat(r.manifest["started_utc"]).timestamp()))
+    # Use the fixed report date, so that a rebuild gives the same bytes.
+    os.environ["SOURCE_DATE_EPOCH"] = str(int(REPORT_DATE.timestamp()))
     document = BaseDocTemplate(str(target), pagesize=A4, title="TFLite patch converter: results for the ST person detector",
                                author="Rishav Singh", subject="Export-time patching of a quantized detector for Ethos-U55",
                                invariant=1)
