@@ -1,0 +1,12 @@
+TFLITE_PATCH_RANDOM_GRAPHS=2000 MODEL=$MODEL INI=$INI python -m pytest -q -s -p no:cacheprovider tests
+
+..........................................optimized ADD differs from the reference for 515 pairs in one long tensor and 0 in 8-element tensors
+.1996 of 2000 random graphs converted, all bit-identical
+optimized kernels: 0 of them differ, 0 of those without an ADD before the cut
+..........................................................................................................................................................................................................................................................................................compared 1 runs with $PYTEST_TMP/test_incomplete_or_wrong_bench0/recorded: 1 differences
+.compared 2 runs with $PYTEST_TMP/test_incomplete_or_wrong_bench1/recorded: 1 differences
+.compared 2 runs with $PYTEST_TMP/test_incomplete_or_wrong_bench2/recorded: 1 differences
+.compared 2 runs with $PYTEST_TMP/test_incomplete_or_wrong_bench3/recorded: 1 differences
+.compared 2 runs with $PYTEST_TMP/test_incomplete_or_wrong_bench4/recorded: 1 differences
+..............................................................
+391 passed in 290.64s (0:04:50)

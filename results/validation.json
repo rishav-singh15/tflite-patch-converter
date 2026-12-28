@@ -1,0 +1,5727 @@
+{
+ "variants": 43,
+ "unique_variant_input_pairs": 1462,
+ "pairs_by_group": {
+  "plain": 306,
+  "packed": 306,
+  "balanced": 136,
+  "sweep": 714
+ },
+ "kernel_sets": [
+  "builtin",
+  "reference",
+  "xnnpack"
+ ],
+ "inputs_per_variant": 34,
+ "mismatches": 0,
+ "vela_runs": 88,
+ "vela_runs_with_identical_cpu_operators": 88,
+ "legal_cuts": [
+  375,
+  376,
+  377,
+  378,
+  379,
+  394,
+  395,
+  396,
+  397,
+  436,
+  437
+ ],
+ "refused_cuts": {
+  "380": [
+   "tensor 379 also crosses the cut (read by op 18 CONV_2D), so a branch would be split"
+  ],
+  "384": [
+   "tensor 379 also crosses the cut (read by op 18 CONV_2D), so a branch would be split"
+  ],
+  "388": [
+   "tensor 379 also crosses the cut (read by op 18 CONV_2D), so a branch would be split"
+  ],
+  "392": [
+   "tensor 379 also crosses the cut (read by op 18 CONV_2D), so a branch would be split"
+  ],
+  "398": [
+   "tensor 397 also crosses the cut (read by op 60 CONV_2D), so a branch would be split"
+  ]
+ },
+ "negative_controls": {
+  "halo_one_step_short": {
+   "defect": "second tile row of a 4x4 grid reads 8 input rows too few",
+   "inputs": 30,
+   "inputs_that_failed": 30,
+   "cut_mismatches_min": 528,
+   "cut_mismatches_max": 1126
+  },
+  "one_changed_int8_element": {
+   "mismatches": 1,
+   "max_error": 1,
+   "at": [
+    0,
+    4,
+    1,
+    1
+   ]
+  }
+ },
+ "tests": {
+  "summary": "391 passed in 290.64s (0:04:50)",
+  "random_graphs": 2000,
+  "random_graphs_converted_and_identical": 1996,
+  "different_with_optimized_kernels": 0,
+  "different_without_add": 0
+ },
+ "original_model_builtin_vs_reference": {
+  "inputs": 17,
+  "int8_head_values": 1445850,
+  "different": 1522,
+  "max_error": 1,
+  "first_operator": "op 163 CONV_2D"
+ },
+ "photos": {
+  "astronaut.png": "88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5",
+  "camera.png": "b0793d2adda0fa6ae899c03989482bff9a42d3d5690fc7e3648f2795d730c23a"
+ },
+ "structure": {
+  "c378_g2_plain": {
+   "cut": 378,
+   "grid": 2,
+   "layout": "plain",
+   "partition": "equal",
+   "group": "plain",
+   "bytes": 1644064,
+   "sha256": "7856502d8120b454403dfe43bdac8d74135aad8cc0587b2ee116b514f5885acb",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       60
+      ],
+      "need": [
+       0,
+       245
+      ],
+      "read": [
+       0,
+       248
+      ]
+     },
+     {
+      "keep": [
+       60,
+       120
+      ],
+      "need": [
+       238,
+       480
+      ],
+      "read": [
+       236,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       60
+      ],
+      "need": [
+       0,
+       245
+      ],
+      "read": [
+       0,
+       248
+      ]
+     },
+     {
+      "keep": [
+       60,
+       120
+      ],
+      "need": [
+       238,
+       480
+      ],
+      "read": [
+       236,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.0506,
+   "tiles": 4,
+   "row_boundaries": [
+    0,
+    60,
+    120
+   ],
+   "column_boundaries": [
+    0,
+    60,
+    120
+   ],
+   "replicated_operators": 16,
+   "added_operators": {
+    "CONCATENATION": 3,
+    "SLICE": 8
+   },
+   "suffix_operators": 228,
+   "shared_constant_tensors": 6,
+   "shared_constant_bytes": 2372,
+   "added_constant_bytes": 192,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c378_g3_plain": {
+   "cut": 378,
+   "grid": 3,
+   "layout": "plain",
+   "partition": "equal",
+   "group": "plain",
+   "bytes": 1649984,
+   "sha256": "11311917c31865d310893eea355b0df2d45f8e2c8b8f3de51ddbd4048a5f96d5",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       40
+      ],
+      "need": [
+       0,
+       165
+      ],
+      "read": [
+       0,
+       168
+      ]
+     },
+     {
+      "keep": [
+       40,
+       80
+      ],
+      "need": [
+       158,
+       325
+      ],
+      "read": [
+       156,
+       328
+      ]
+     },
+     {
+      "keep": [
+       80,
+       120
+      ],
+      "need": [
+       318,
+       480
+      ],
+      "read": [
+       316,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       40
+      ],
+      "need": [
+       0,
+       165
+      ],
+      "read": [
+       0,
+       168
+      ]
+     },
+     {
+      "keep": [
+       40,
+       80
+      ],
+      "need": [
+       158,
+       325
+      ],
+      "read": [
+       156,
+       328
+      ]
+     },
+     {
+      "keep": [
+       80,
+       120
+      ],
+      "need": [
+       318,
+       480
+      ],
+      "read": [
+       316,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.1025,
+   "tiles": 9,
+   "row_boundaries": [
+    0,
+    40,
+    80,
+    120
+   ],
+   "column_boundaries": [
+    0,
+    40,
+    80,
+    120
+   ],
+   "replicated_operators": 36,
+   "added_operators": {
+    "CONCATENATION": 4,
+    "SLICE": 18
+   },
+   "suffix_operators": 228,
+   "shared_constant_tensors": 6,
+   "shared_constant_bytes": 2372,
+   "added_constant_bytes": 352,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c378_g4_plain": {
+   "cut": 378,
+   "grid": 4,
+   "layout": "plain",
+   "partition": "equal",
+   "group": "plain",
+   "bytes": 1657552,
+   "sha256": "3cf5c414dbeb579409cd270edb628188f400712ab0f40786f02be1bd44680e46",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       30
+      ],
+      "need": [
+       0,
+       125
+      ],
+      "read": [
+       0,
+       128
+      ]
+     },
+     {
+      "keep": [
+       30,
+       60
+      ],
+      "need": [
+       118,
+       245
+      ],
+      "read": [
+       116,
+       248
+      ]
+     },
+     {
+      "keep": [
+       60,
+       90
+      ],
+      "need": [
+       238,
+       365
+      ],
+      "read": [
+       236,
+       368
+      ]
+     },
+     {
+      "keep": [
+       90,
+       120
+      ],
+      "need": [
+       358,
+       480
+      ],
+      "read": [
+       356,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       30
+      ],
+      "need": [
+       0,
+       125
+      ],
+      "read": [
+       0,
+       128
+      ]
+     },
+     {
+      "keep": [
+       30,
+       60
+      ],
+      "need": [
+       118,
+       245
+      ],
+      "read": [
+       116,
+       248
+      ]
+     },
+     {
+      "keep": [
+       60,
+       90
+      ],
+      "need": [
+       238,
+       365
+      ],
+      "read": [
+       236,
+       368
+      ]
+     },
+     {
+      "keep": [
+       90,
+       120
+      ],
+      "need": [
+       358,
+       480
+      ],
+      "read": [
+       356,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.1556,
+   "tiles": 16,
+   "row_boundaries": [
+    0,
+    30,
+    60,
+    90,
+    120
+   ],
+   "column_boundaries": [
+    0,
+    30,
+    60,
+    90,
+    120
+   ],
+   "replicated_operators": 64,
+   "added_operators": {
+    "CONCATENATION": 5,
+    "SLICE": 32
+   },
+   "suffix_operators": 228,
+   "shared_constant_tensors": 6,
+   "shared_constant_bytes": 2372,
+   "added_constant_bytes": 464,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c379_g2_plain": {
+   "cut": 379,
+   "grid": 2,
+   "layout": "plain",
+   "partition": "equal",
+   "group": "plain",
+   "bytes": 1644672,
+   "sha256": "0679fac3b3756202eec21c9f7851e96b8be6de5ea0dfa50f7d6368c5954aa20e",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       60
+      ],
+      "need": [
+       0,
+       245
+      ],
+      "read": [
+       0,
+       248
+      ]
+     },
+     {
+      "keep": [
+       60,
+       120
+      ],
+      "need": [
+       238,
+       480
+      ],
+      "read": [
+       236,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       60
+      ],
+      "need": [
+       0,
+       245
+      ],
+      "read": [
+       0,
+       248
+      ]
+     },
+     {
+      "keep": [
+       60,
+       120
+      ],
+      "need": [
+       238,
+       480
+      ],
+      "read": [
+       236,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.0506,
+   "tiles": 4,
+   "row_boundaries": [
+    0,
+    60,
+    120
+   ],
+   "column_boundaries": [
+    0,
+    60,
+    120
+   ],
+   "replicated_operators": 20,
+   "added_operators": {
+    "CONCATENATION": 3,
+    "SLICE": 8
+   },
+   "suffix_operators": 227,
+   "shared_constant_tensors": 8,
+   "shared_constant_bytes": 3012,
+   "added_constant_bytes": 192,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c379_g3_plain": {
+   "cut": 379,
+   "grid": 3,
+   "layout": "plain",
+   "partition": "equal",
+   "group": "plain",
+   "bytes": 1651424,
+   "sha256": "a61532aece30990725587fb940a66e0bbe51854f37a404bb8944532f7c3ccd3f",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       40
+      ],
+      "need": [
+       0,
+       165
+      ],
+      "read": [
+       0,
+       168
+      ]
+     },
+     {
+      "keep": [
+       40,
+       80
+      ],
+      "need": [
+       158,
+       325
+      ],
+      "read": [
+       156,
+       328
+      ]
+     },
+     {
+      "keep": [
+       80,
+       120
+      ],
+      "need": [
+       318,
+       480
+      ],
+      "read": [
+       316,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       40
+      ],
+      "need": [
+       0,
+       165
+      ],
+      "read": [
+       0,
+       168
+      ]
+     },
+     {
+      "keep": [
+       40,
+       80
+      ],
+      "need": [
+       158,
+       325
+      ],
+      "read": [
+       156,
+       328
+      ]
+     },
+     {
+      "keep": [
+       80,
+       120
+      ],
+      "need": [
+       318,
+       480
+      ],
+      "read": [
+       316,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.1025,
+   "tiles": 9,
+   "row_boundaries": [
+    0,
+    40,
+    80,
+    120
+   ],
+   "column_boundaries": [
+    0,
+    40,
+    80,
+    120
+   ],
+   "replicated_operators": 45,
+   "added_operators": {
+    "CONCATENATION": 4,
+    "SLICE": 18
+   },
+   "suffix_operators": 227,
+   "shared_constant_tensors": 8,
+   "shared_constant_bytes": 3012,
+   "added_constant_bytes": 352,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c379_g4_plain": {
+   "cut": 379,
+   "grid": 4,
+   "layout": "plain",
+   "partition": "equal",
+   "group": "plain",
+   "bytes": 1660176,
+   "sha256": "d1b76f100944d7362fd6d916af335bc5444272bb4385bda272583c17a5d8d9c9",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       30
+      ],
+      "need": [
+       0,
+       125
+      ],
+      "read": [
+       0,
+       128
+      ]
+     },
+     {
+      "keep": [
+       30,
+       60
+      ],
+      "need": [
+       118,
+       245
+      ],
+      "read": [
+       116,
+       248
+      ]
+     },
+     {
+      "keep": [
+       60,
+       90
+      ],
+      "need": [
+       238,
+       365
+      ],
+      "read": [
+       236,
+       368
+      ]
+     },
+     {
+      "keep": [
+       90,
+       120
+      ],
+      "need": [
+       358,
+       480
+      ],
+      "read": [
+       356,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       30
+      ],
+      "need": [
+       0,
+       125
+      ],
+      "read": [
+       0,
+       128
+      ]
+     },
+     {
+      "keep": [
+       30,
+       60
+      ],
+      "need": [
+       118,
+       245
+      ],
+      "read": [
+       116,
+       248
+      ]
+     },
+     {
+      "keep": [
+       60,
+       90
+      ],
+      "need": [
+       238,
+       365
+      ],
+      "read": [
+       236,
+       368
+      ]
+     },
+     {
+      "keep": [
+       90,
+       120
+      ],
+      "need": [
+       358,
+       480
+      ],
+      "read": [
+       356,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.1556,
+   "tiles": 16,
+   "row_boundaries": [
+    0,
+    30,
+    60,
+    90,
+    120
+   ],
+   "column_boundaries": [
+    0,
+    30,
+    60,
+    90,
+    120
+   ],
+   "replicated_operators": 80,
+   "added_operators": {
+    "CONCATENATION": 5,
+    "SLICE": 32
+   },
+   "suffix_operators": 227,
+   "shared_constant_tensors": 8,
+   "shared_constant_bytes": 3012,
+   "added_constant_bytes": 464,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c396_g2_plain": {
+   "cut": 396,
+   "grid": 2,
+   "layout": "plain",
+   "partition": "equal",
+   "group": "plain",
+   "bytes": 1654800,
+   "sha256": "7f0c0e0f4db163f391c736d3839091eff33ad3df9061e43324b029c3003f9194",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       30
+      ],
+      "need": [
+       0,
+       261
+      ],
+      "read": [
+       0,
+       264
+      ]
+     },
+     {
+      "keep": [
+       30,
+       60
+      ],
+      "need": [
+       226,
+       480
+      ],
+      "read": [
+       224,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       30
+      ],
+      "need": [
+       0,
+       261
+      ],
+      "read": [
+       0,
+       264
+      ]
+     },
+     {
+      "keep": [
+       30,
+       60
+      ],
+      "need": [
+       226,
+       480
+      ],
+      "read": [
+       224,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.1736,
+   "tiles": 4,
+   "row_boundaries": [
+    0,
+    30,
+    60
+   ],
+   "column_boundaries": [
+    0,
+    30,
+    60
+   ],
+   "replicated_operators": 88,
+   "added_operators": {
+    "CONCATENATION": 3,
+    "SLICE": 8
+   },
+   "suffix_operators": 210,
+   "shared_constant_tensors": 34,
+   "shared_constant_bytes": 8276,
+   "added_constant_bytes": 192,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c396_g3_plain": {
+   "cut": 396,
+   "grid": 3,
+   "layout": "plain",
+   "partition": "equal",
+   "group": "plain",
+   "bytes": 1675616,
+   "sha256": "7fce9c417bfb6425d3e8f4191a2ec351a8a10a87da54eaf0de3a66c943878cf5",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       20
+      ],
+      "need": [
+       0,
+       181
+      ],
+      "read": [
+       0,
+       184
+      ]
+     },
+     {
+      "keep": [
+       20,
+       40
+      ],
+      "need": [
+       146,
+       341
+      ],
+      "read": [
+       144,
+       344
+      ]
+     },
+     {
+      "keep": [
+       40,
+       60
+      ],
+      "need": [
+       306,
+       480
+      ],
+      "read": [
+       304,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       20
+      ],
+      "need": [
+       0,
+       181
+      ],
+      "read": [
+       0,
+       184
+      ]
+     },
+     {
+      "keep": [
+       20,
+       40
+      ],
+      "need": [
+       146,
+       341
+      ],
+      "read": [
+       144,
+       344
+      ]
+     },
+     {
+      "keep": [
+       40,
+       60
+      ],
+      "need": [
+       306,
+       480
+      ],
+      "read": [
+       304,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.3611,
+   "tiles": 9,
+   "row_boundaries": [
+    0,
+    20,
+    40,
+    60
+   ],
+   "column_boundaries": [
+    0,
+    20,
+    40,
+    60
+   ],
+   "replicated_operators": 198,
+   "added_operators": {
+    "CONCATENATION": 4,
+    "SLICE": 18
+   },
+   "suffix_operators": 210,
+   "shared_constant_tensors": 34,
+   "shared_constant_bytes": 8276,
+   "added_constant_bytes": 352,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c396_g4_plain": {
+   "cut": 396,
+   "grid": 4,
+   "layout": "plain",
+   "partition": "equal",
+   "group": "plain",
+   "bytes": 1704048,
+   "sha256": "5db6ac4d09758c72f0dde3a2aa334820290b21815e2f326820eac9159ca02a60",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       15
+      ],
+      "need": [
+       0,
+       141
+      ],
+      "read": [
+       0,
+       144
+      ]
+     },
+     {
+      "keep": [
+       15,
+       30
+      ],
+      "need": [
+       106,
+       261
+      ],
+      "read": [
+       104,
+       264
+      ]
+     },
+     {
+      "keep": [
+       30,
+       45
+      ],
+      "need": [
+       226,
+       381
+      ],
+      "read": [
+       224,
+       384
+      ]
+     },
+     {
+      "keep": [
+       45,
+       60
+      ],
+      "need": [
+       346,
+       480
+      ],
+      "read": [
+       344,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       15
+      ],
+      "need": [
+       0,
+       141
+      ],
+      "read": [
+       0,
+       144
+      ]
+     },
+     {
+      "keep": [
+       15,
+       30
+      ],
+      "need": [
+       106,
+       261
+      ],
+      "read": [
+       104,
+       264
+      ]
+     },
+     {
+      "keep": [
+       30,
+       45
+      ],
+      "need": [
+       226,
+       381
+      ],
+      "read": [
+       224,
+       384
+      ]
+     },
+     {
+      "keep": [
+       45,
+       60
+      ],
+      "need": [
+       346,
+       480
+      ],
+      "read": [
+       344,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.5625,
+   "tiles": 16,
+   "row_boundaries": [
+    0,
+    15,
+    30,
+    45,
+    60
+   ],
+   "column_boundaries": [
+    0,
+    15,
+    30,
+    45,
+    60
+   ],
+   "replicated_operators": 352,
+   "added_operators": {
+    "CONCATENATION": 5,
+    "SLICE": 32
+   },
+   "suffix_operators": 210,
+   "shared_constant_tensors": 34,
+   "shared_constant_bytes": 8276,
+   "added_constant_bytes": 464,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c378_g2_packed": {
+   "cut": 378,
+   "grid": 2,
+   "layout": "packed",
+   "partition": "equal",
+   "group": "packed",
+   "bytes": 1645104,
+   "sha256": "a76586013fed4295c1f4a3091d87dea7c551cf542f9603d8d385c021f6bc9d65",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       60
+      ],
+      "need": [
+       0,
+       245
+      ],
+      "read": [
+       0,
+       248
+      ]
+     },
+     {
+      "keep": [
+       60,
+       120
+      ],
+      "need": [
+       238,
+       480
+      ],
+      "read": [
+       236,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       60
+      ],
+      "need": [
+       0,
+       245
+      ],
+      "read": [
+       0,
+       248
+      ]
+     },
+     {
+      "keep": [
+       60,
+       120
+      ],
+      "need": [
+       238,
+       480
+      ],
+      "read": [
+       232,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.0592,
+   "tiles": 4,
+   "row_boundaries": [
+    0,
+    60,
+    120
+   ],
+   "column_boundaries": [
+    0,
+    60,
+    120
+   ],
+   "replicated_operators": 16,
+   "added_operators": {
+    "CONCATENATION": 3,
+    "RESHAPE": 5,
+    "SLICE": 8
+   },
+   "suffix_operators": 228,
+   "shared_constant_tensors": 6,
+   "shared_constant_bytes": 2372,
+   "added_constant_bytes": 208,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c378_g3_packed": {
+   "cut": 378,
+   "grid": 3,
+   "layout": "packed",
+   "partition": "equal",
+   "group": "packed",
+   "bytes": 1652272,
+   "sha256": "87de5b03fdad6b46ac1852967e72ae08e239db5546b90982b6e2898b3dd71658",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       40
+      ],
+      "need": [
+       0,
+       165
+      ],
+      "read": [
+       0,
+       168
+      ]
+     },
+     {
+      "keep": [
+       40,
+       80
+      ],
+      "need": [
+       158,
+       325
+      ],
+      "read": [
+       156,
+       328
+      ]
+     },
+     {
+      "keep": [
+       80,
+       120
+      ],
+      "need": [
+       318,
+       480
+      ],
+      "read": [
+       316,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       40
+      ],
+      "need": [
+       0,
+       165
+      ],
+      "read": [
+       0,
+       168
+      ]
+     },
+     {
+      "keep": [
+       40,
+       80
+      ],
+      "need": [
+       158,
+       325
+      ],
+      "read": [
+       152,
+       328
+      ]
+     },
+     {
+      "keep": [
+       80,
+       120
+      ],
+      "need": [
+       318,
+       480
+      ],
+      "read": [
+       312,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.12,
+   "tiles": 9,
+   "row_boundaries": [
+    0,
+    40,
+    80,
+    120
+   ],
+   "column_boundaries": [
+    0,
+    40,
+    80,
+    120
+   ],
+   "replicated_operators": 36,
+   "added_operators": {
+    "CONCATENATION": 4,
+    "RESHAPE": 10,
+    "SLICE": 18
+   },
+   "suffix_operators": 228,
+   "shared_constant_tensors": 6,
+   "shared_constant_bytes": 2372,
+   "added_constant_bytes": 416,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c378_g4_packed": {
+   "cut": 378,
+   "grid": 4,
+   "layout": "packed",
+   "partition": "equal",
+   "group": "packed",
+   "bytes": 1661120,
+   "sha256": "97245c7407225bf3db0cd7438581f468477812755bc24b071d16246b2d4b024f",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       30
+      ],
+      "need": [
+       0,
+       125
+      ],
+      "read": [
+       0,
+       128
+      ]
+     },
+     {
+      "keep": [
+       30,
+       60
+      ],
+      "need": [
+       118,
+       245
+      ],
+      "read": [
+       116,
+       248
+      ]
+     },
+     {
+      "keep": [
+       60,
+       90
+      ],
+      "need": [
+       238,
+       365
+      ],
+      "read": [
+       236,
+       368
+      ]
+     },
+     {
+      "keep": [
+       90,
+       120
+      ],
+      "need": [
+       358,
+       480
+      ],
+      "read": [
+       356,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       30
+      ],
+      "need": [
+       0,
+       125
+      ],
+      "read": [
+       0,
+       128
+      ]
+     },
+     {
+      "keep": [
+       30,
+       60
+      ],
+      "need": [
+       118,
+       245
+      ],
+      "read": [
+       112,
+       248
+      ]
+     },
+     {
+      "keep": [
+       60,
+       90
+      ],
+      "need": [
+       238,
+       365
+      ],
+      "read": [
+       232,
+       368
+      ]
+     },
+     {
+      "keep": [
+       90,
+       120
+      ],
+      "need": [
+       358,
+       480
+      ],
+      "read": [
+       352,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.1825,
+   "tiles": 16,
+   "row_boundaries": [
+    0,
+    30,
+    60,
+    90,
+    120
+   ],
+   "column_boundaries": [
+    0,
+    30,
+    60,
+    90,
+    120
+   ],
+   "replicated_operators": 64,
+   "added_operators": {
+    "CONCATENATION": 5,
+    "RESHAPE": 17,
+    "SLICE": 32
+   },
+   "suffix_operators": 228,
+   "shared_constant_tensors": 6,
+   "shared_constant_bytes": 2372,
+   "added_constant_bytes": 528,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c379_g2_packed": {
+   "cut": 379,
+   "grid": 2,
+   "layout": "packed",
+   "partition": "equal",
+   "group": "packed",
+   "bytes": 1645712,
+   "sha256": "2f1e74eaf0acf2d7d1a9840eacbffaabf8c9d41d341c2dbe0faa2ae836a2e65c",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       60
+      ],
+      "need": [
+       0,
+       245
+      ],
+      "read": [
+       0,
+       248
+      ]
+     },
+     {
+      "keep": [
+       60,
+       120
+      ],
+      "need": [
+       238,
+       480
+      ],
+      "read": [
+       236,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       60
+      ],
+      "need": [
+       0,
+       245
+      ],
+      "read": [
+       0,
+       248
+      ]
+     },
+     {
+      "keep": [
+       60,
+       120
+      ],
+      "need": [
+       238,
+       480
+      ],
+      "read": [
+       232,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.0592,
+   "tiles": 4,
+   "row_boundaries": [
+    0,
+    60,
+    120
+   ],
+   "column_boundaries": [
+    0,
+    60,
+    120
+   ],
+   "replicated_operators": 20,
+   "added_operators": {
+    "CONCATENATION": 3,
+    "RESHAPE": 5,
+    "SLICE": 8
+   },
+   "suffix_operators": 227,
+   "shared_constant_tensors": 8,
+   "shared_constant_bytes": 3012,
+   "added_constant_bytes": 208,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c379_g3_packed": {
+   "cut": 379,
+   "grid": 3,
+   "layout": "packed",
+   "partition": "equal",
+   "group": "packed",
+   "bytes": 1653712,
+   "sha256": "c51e8566be7b39a208d0a620293f9282f588a8c8fa85ab2c14adcdae248850e8",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       40
+      ],
+      "need": [
+       0,
+       165
+      ],
+      "read": [
+       0,
+       168
+      ]
+     },
+     {
+      "keep": [
+       40,
+       80
+      ],
+      "need": [
+       158,
+       325
+      ],
+      "read": [
+       156,
+       328
+      ]
+     },
+     {
+      "keep": [
+       80,
+       120
+      ],
+      "need": [
+       318,
+       480
+      ],
+      "read": [
+       316,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       40
+      ],
+      "need": [
+       0,
+       165
+      ],
+      "read": [
+       0,
+       168
+      ]
+     },
+     {
+      "keep": [
+       40,
+       80
+      ],
+      "need": [
+       158,
+       325
+      ],
+      "read": [
+       152,
+       328
+      ]
+     },
+     {
+      "keep": [
+       80,
+       120
+      ],
+      "need": [
+       318,
+       480
+      ],
+      "read": [
+       312,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.12,
+   "tiles": 9,
+   "row_boundaries": [
+    0,
+    40,
+    80,
+    120
+   ],
+   "column_boundaries": [
+    0,
+    40,
+    80,
+    120
+   ],
+   "replicated_operators": 45,
+   "added_operators": {
+    "CONCATENATION": 4,
+    "RESHAPE": 10,
+    "SLICE": 18
+   },
+   "suffix_operators": 227,
+   "shared_constant_tensors": 8,
+   "shared_constant_bytes": 3012,
+   "added_constant_bytes": 416,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c379_g4_packed": {
+   "cut": 379,
+   "grid": 4,
+   "layout": "packed",
+   "partition": "equal",
+   "group": "packed",
+   "bytes": 1663744,
+   "sha256": "1ac22666901a56bcf14a19735857570bea2589228c9c3bf9c56289ae9c4e1103",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       30
+      ],
+      "need": [
+       0,
+       125
+      ],
+      "read": [
+       0,
+       128
+      ]
+     },
+     {
+      "keep": [
+       30,
+       60
+      ],
+      "need": [
+       118,
+       245
+      ],
+      "read": [
+       116,
+       248
+      ]
+     },
+     {
+      "keep": [
+       60,
+       90
+      ],
+      "need": [
+       238,
+       365
+      ],
+      "read": [
+       236,
+       368
+      ]
+     },
+     {
+      "keep": [
+       90,
+       120
+      ],
+      "need": [
+       358,
+       480
+      ],
+      "read": [
+       356,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       30
+      ],
+      "need": [
+       0,
+       125
+      ],
+      "read": [
+       0,
+       128
+      ]
+     },
+     {
+      "keep": [
+       30,
+       60
+      ],
+      "need": [
+       118,
+       245
+      ],
+      "read": [
+       112,
+       248
+      ]
+     },
+     {
+      "keep": [
+       60,
+       90
+      ],
+      "need": [
+       238,
+       365
+      ],
+      "read": [
+       232,
+       368
+      ]
+     },
+     {
+      "keep": [
+       90,
+       120
+      ],
+      "need": [
+       358,
+       480
+      ],
+      "read": [
+       352,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.1825,
+   "tiles": 16,
+   "row_boundaries": [
+    0,
+    30,
+    60,
+    90,
+    120
+   ],
+   "column_boundaries": [
+    0,
+    30,
+    60,
+    90,
+    120
+   ],
+   "replicated_operators": 80,
+   "added_operators": {
+    "CONCATENATION": 5,
+    "RESHAPE": 17,
+    "SLICE": 32
+   },
+   "suffix_operators": 227,
+   "shared_constant_tensors": 8,
+   "shared_constant_bytes": 3012,
+   "added_constant_bytes": 528,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c396_g2_packed": {
+   "cut": 396,
+   "grid": 2,
+   "layout": "packed",
+   "partition": "equal",
+   "group": "packed",
+   "bytes": 1656256,
+   "sha256": "23933adf44f81e0dee06e6eea94e7d8fe821753f934119ace49e1fd209a24454",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       30
+      ],
+      "need": [
+       0,
+       261
+      ],
+      "read": [
+       0,
+       264
+      ]
+     },
+     {
+      "keep": [
+       30,
+       60
+      ],
+      "need": [
+       226,
+       480
+      ],
+      "read": [
+       224,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       30
+      ],
+      "need": [
+       0,
+       261
+      ],
+      "read": [
+       0,
+       264
+      ]
+     },
+     {
+      "keep": [
+       30,
+       60
+      ],
+      "need": [
+       226,
+       480
+      ],
+      "read": [
+       224,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.1736,
+   "tiles": 4,
+   "row_boundaries": [
+    0,
+    30,
+    60
+   ],
+   "column_boundaries": [
+    0,
+    30,
+    60
+   ],
+   "replicated_operators": 88,
+   "added_operators": {
+    "CONCATENATION": 3,
+    "RESHAPE": 5,
+    "SLICE": 8
+   },
+   "suffix_operators": 210,
+   "shared_constant_tensors": 34,
+   "shared_constant_bytes": 8276,
+   "added_constant_bytes": 272,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c396_g3_packed": {
+   "cut": 396,
+   "grid": 3,
+   "layout": "packed",
+   "partition": "equal",
+   "group": "packed",
+   "bytes": 1678512,
+   "sha256": "d3020d2fcca41e1fbc09d564e1a1d4b3a1279d4db0b5d33578d22093950533d1",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       20
+      ],
+      "need": [
+       0,
+       181
+      ],
+      "read": [
+       0,
+       184
+      ]
+     },
+     {
+      "keep": [
+       20,
+       40
+      ],
+      "need": [
+       146,
+       341
+      ],
+      "read": [
+       144,
+       344
+      ]
+     },
+     {
+      "keep": [
+       40,
+       60
+      ],
+      "need": [
+       306,
+       480
+      ],
+      "read": [
+       304,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       20
+      ],
+      "need": [
+       0,
+       181
+      ],
+      "read": [
+       0,
+       184
+      ]
+     },
+     {
+      "keep": [
+       20,
+       40
+      ],
+      "need": [
+       146,
+       341
+      ],
+      "read": [
+       144,
+       344
+      ]
+     },
+     {
+      "keep": [
+       40,
+       60
+      ],
+      "need": [
+       306,
+       480
+      ],
+      "read": [
+       304,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.3611,
+   "tiles": 9,
+   "row_boundaries": [
+    0,
+    20,
+    40,
+    60
+   ],
+   "column_boundaries": [
+    0,
+    20,
+    40,
+    60
+   ],
+   "replicated_operators": 198,
+   "added_operators": {
+    "CONCATENATION": 4,
+    "RESHAPE": 10,
+    "SLICE": 18
+   },
+   "suffix_operators": 210,
+   "shared_constant_tensors": 34,
+   "shared_constant_bytes": 8276,
+   "added_constant_bytes": 512,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c396_g4_packed": {
+   "cut": 396,
+   "grid": 4,
+   "layout": "packed",
+   "partition": "equal",
+   "group": "packed",
+   "bytes": 1708224,
+   "sha256": "f3e12fbdd5447ab11569a70f3fa4d9f6edeba2cab7d9c7fe00e0623d71035e64",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       15
+      ],
+      "need": [
+       0,
+       141
+      ],
+      "read": [
+       0,
+       144
+      ]
+     },
+     {
+      "keep": [
+       15,
+       30
+      ],
+      "need": [
+       106,
+       261
+      ],
+      "read": [
+       104,
+       264
+      ]
+     },
+     {
+      "keep": [
+       30,
+       45
+      ],
+      "need": [
+       226,
+       381
+      ],
+      "read": [
+       224,
+       384
+      ]
+     },
+     {
+      "keep": [
+       45,
+       60
+      ],
+      "need": [
+       346,
+       480
+      ],
+      "read": [
+       344,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       15
+      ],
+      "need": [
+       0,
+       141
+      ],
+      "read": [
+       0,
+       144
+      ]
+     },
+     {
+      "keep": [
+       15,
+       30
+      ],
+      "need": [
+       106,
+       261
+      ],
+      "read": [
+       104,
+       264
+      ]
+     },
+     {
+      "keep": [
+       30,
+       45
+      ],
+      "need": [
+       226,
+       381
+      ],
+      "read": [
+       224,
+       384
+      ]
+     },
+     {
+      "keep": [
+       45,
+       60
+      ],
+      "need": [
+       346,
+       480
+      ],
+      "read": [
+       344,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.5625,
+   "tiles": 16,
+   "row_boundaries": [
+    0,
+    15,
+    30,
+    45,
+    60
+   ],
+   "column_boundaries": [
+    0,
+    15,
+    30,
+    45,
+    60
+   ],
+   "replicated_operators": 352,
+   "added_operators": {
+    "CONCATENATION": 5,
+    "RESHAPE": 17,
+    "SLICE": 32
+   },
+   "suffix_operators": 210,
+   "shared_constant_tensors": 34,
+   "shared_constant_bytes": 8276,
+   "added_constant_bytes": 624,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c396_g3_plain_balanced": {
+   "cut": 396,
+   "grid": 3,
+   "layout": "plain",
+   "partition": "balanced",
+   "group": "balanced",
+   "bytes": 1675984,
+   "sha256": "458734e4fd089b0b87535842a53768577df3a17cf94ee0908c77637f03bd426f",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       20
+      ],
+      "need": [
+       0,
+       181
+      ],
+      "read": [
+       0,
+       184
+      ]
+     },
+     {
+      "keep": [
+       20,
+       39
+      ],
+      "need": [
+       146,
+       333
+      ],
+      "read": [
+       144,
+       336
+      ]
+     },
+     {
+      "keep": [
+       39,
+       60
+      ],
+      "need": [
+       298,
+       480
+      ],
+      "read": [
+       296,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       20
+      ],
+      "need": [
+       0,
+       181
+      ],
+      "read": [
+       0,
+       184
+      ]
+     },
+     {
+      "keep": [
+       20,
+       39
+      ],
+      "need": [
+       146,
+       333
+      ],
+      "read": [
+       144,
+       336
+      ]
+     },
+     {
+      "keep": [
+       39,
+       60
+      ],
+      "need": [
+       298,
+       480
+      ],
+      "read": [
+       296,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.3611,
+   "tiles": 9,
+   "row_boundaries": [
+    0,
+    20,
+    39,
+    60
+   ],
+   "column_boundaries": [
+    0,
+    20,
+    39,
+    60
+   ],
+   "replicated_operators": 198,
+   "added_operators": {
+    "CONCATENATION": 4,
+    "SLICE": 18
+   },
+   "suffix_operators": 210,
+   "shared_constant_tensors": 34,
+   "shared_constant_bytes": 8276,
+   "added_constant_bytes": 400,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c396_g4_plain_balanced": {
+   "cut": 396,
+   "grid": 4,
+   "layout": "plain",
+   "partition": "balanced",
+   "group": "balanced",
+   "bytes": 1703872,
+   "sha256": "112e9f35dcd74b072c326610fe6d606809fc4799e4619136d498c60bf9d81edc",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       16
+      ],
+      "need": [
+       0,
+       149
+      ],
+      "read": [
+       0,
+       152
+      ]
+     },
+     {
+      "keep": [
+       16,
+       30
+      ],
+      "need": [
+       114,
+       261
+      ],
+      "read": [
+       112,
+       264
+      ]
+     },
+     {
+      "keep": [
+       30,
+       44
+      ],
+      "need": [
+       226,
+       373
+      ],
+      "read": [
+       224,
+       376
+      ]
+     },
+     {
+      "keep": [
+       44,
+       60
+      ],
+      "need": [
+       338,
+       480
+      ],
+      "read": [
+       336,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       16
+      ],
+      "need": [
+       0,
+       149
+      ],
+      "read": [
+       0,
+       152
+      ]
+     },
+     {
+      "keep": [
+       16,
+       30
+      ],
+      "need": [
+       114,
+       261
+      ],
+      "read": [
+       112,
+       264
+      ]
+     },
+     {
+      "keep": [
+       30,
+       44
+      ],
+      "need": [
+       226,
+       373
+      ],
+      "read": [
+       224,
+       376
+      ]
+     },
+     {
+      "keep": [
+       44,
+       60
+      ],
+      "need": [
+       338,
+       480
+      ],
+      "read": [
+       336,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.5625,
+   "tiles": 16,
+   "row_boundaries": [
+    0,
+    16,
+    30,
+    44,
+    60
+   ],
+   "column_boundaries": [
+    0,
+    16,
+    30,
+    44,
+    60
+   ],
+   "replicated_operators": 352,
+   "added_operators": {
+    "CONCATENATION": 5,
+    "SLICE": 32
+   },
+   "suffix_operators": 210,
+   "shared_constant_tensors": 34,
+   "shared_constant_bytes": 8276,
+   "added_constant_bytes": 432,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c396_g3_packed_balanced": {
+   "cut": 396,
+   "grid": 3,
+   "layout": "packed",
+   "partition": "balanced",
+   "group": "balanced",
+   "bytes": 1678336,
+   "sha256": "c77680923e4f013d2234e6ef73bde015843143135de2be6741d5b95aed1ab42b",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       20
+      ],
+      "need": [
+       0,
+       181
+      ],
+      "read": [
+       0,
+       184
+      ]
+     },
+     {
+      "keep": [
+       20,
+       39
+      ],
+      "need": [
+       146,
+       333
+      ],
+      "read": [
+       144,
+       336
+      ]
+     },
+     {
+      "keep": [
+       39,
+       60
+      ],
+      "need": [
+       298,
+       480
+      ],
+      "read": [
+       296,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       20
+      ],
+      "need": [
+       0,
+       181
+      ],
+      "read": [
+       0,
+       184
+      ]
+     },
+     {
+      "keep": [
+       20,
+       39
+      ],
+      "need": [
+       146,
+       333
+      ],
+      "read": [
+       144,
+       336
+      ]
+     },
+     {
+      "keep": [
+       39,
+       60
+      ],
+      "need": [
+       298,
+       480
+      ],
+      "read": [
+       296,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.3611,
+   "tiles": 9,
+   "row_boundaries": [
+    0,
+    20,
+    39,
+    60
+   ],
+   "column_boundaries": [
+    0,
+    20,
+    39,
+    60
+   ],
+   "replicated_operators": 198,
+   "added_operators": {
+    "CONCATENATION": 4,
+    "RESHAPE": 10,
+    "SLICE": 18
+   },
+   "suffix_operators": 210,
+   "shared_constant_tensors": 34,
+   "shared_constant_bytes": 8276,
+   "added_constant_bytes": 480,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c396_g4_packed_balanced": {
+   "cut": 396,
+   "grid": 4,
+   "layout": "packed",
+   "partition": "balanced",
+   "group": "balanced",
+   "bytes": 1707536,
+   "sha256": "feca891b8e3b6433f83aae47a7b1d4964885b557d48a082a6853e58ecf6c2c26",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       16
+      ],
+      "need": [
+       0,
+       149
+      ],
+      "read": [
+       0,
+       152
+      ]
+     },
+     {
+      "keep": [
+       16,
+       30
+      ],
+      "need": [
+       114,
+       261
+      ],
+      "read": [
+       112,
+       264
+      ]
+     },
+     {
+      "keep": [
+       30,
+       44
+      ],
+      "need": [
+       226,
+       373
+      ],
+      "read": [
+       224,
+       376
+      ]
+     },
+     {
+      "keep": [
+       44,
+       60
+      ],
+      "need": [
+       338,
+       480
+      ],
+      "read": [
+       336,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       16
+      ],
+      "need": [
+       0,
+       149
+      ],
+      "read": [
+       0,
+       152
+      ]
+     },
+     {
+      "keep": [
+       16,
+       30
+      ],
+      "need": [
+       114,
+       261
+      ],
+      "read": [
+       112,
+       264
+      ]
+     },
+     {
+      "keep": [
+       30,
+       44
+      ],
+      "need": [
+       226,
+       373
+      ],
+      "read": [
+       224,
+       376
+      ]
+     },
+     {
+      "keep": [
+       44,
+       60
+      ],
+      "need": [
+       338,
+       480
+      ],
+      "read": [
+       336,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.5625,
+   "tiles": 16,
+   "row_boundaries": [
+    0,
+    16,
+    30,
+    44,
+    60
+   ],
+   "column_boundaries": [
+    0,
+    16,
+    30,
+    44,
+    60
+   ],
+   "replicated_operators": 352,
+   "added_operators": {
+    "CONCATENATION": 5,
+    "RESHAPE": 17,
+    "SLICE": 32
+   },
+   "suffix_operators": 210,
+   "shared_constant_tensors": 34,
+   "shared_constant_bytes": 8276,
+   "added_constant_bytes": 512,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c376_g2_packed": {
+   "cut": 376,
+   "grid": 2,
+   "layout": "packed",
+   "partition": "equal",
+   "group": "sweep",
+   "bytes": 1643840,
+   "sha256": "dc9cdb6b5e865087765c097f084db265ce3573668bc0881a45b811f1aeae6e4a",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       120
+      ],
+      "need": [
+       0,
+       241
+      ],
+      "read": [
+       0,
+       242
+      ]
+     },
+     {
+      "keep": [
+       120,
+       240
+      ],
+      "need": [
+       240,
+       480
+      ],
+      "read": [
+       240,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       120
+      ],
+      "need": [
+       0,
+       241
+      ],
+      "read": [
+       0,
+       248
+      ]
+     },
+     {
+      "keep": [
+       120,
+       240
+      ],
+      "need": [
+       240,
+       480
+      ],
+      "read": [
+       240,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.0209,
+   "tiles": 4,
+   "row_boundaries": [
+    0,
+    120,
+    240
+   ],
+   "column_boundaries": [
+    0,
+    120,
+    240
+   ],
+   "replicated_operators": 8,
+   "added_operators": {
+    "CONCATENATION": 3,
+    "RESHAPE": 5,
+    "SLICE": 7
+   },
+   "suffix_operators": 230,
+   "shared_constant_tensors": 2,
+   "shared_constant_bytes": 372,
+   "added_constant_bytes": 224,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c376_g3_packed": {
+   "cut": 376,
+   "grid": 3,
+   "layout": "packed",
+   "partition": "equal",
+   "group": "sweep",
+   "bytes": 1648496,
+   "sha256": "b020b8a8e9f1b1a2585d5fd1e6f057f758c64d89876c330a9aa2d8571c9dc091",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       80
+      ],
+      "need": [
+       0,
+       161
+      ],
+      "read": [
+       0,
+       162
+      ]
+     },
+     {
+      "keep": [
+       80,
+       160
+      ],
+      "need": [
+       160,
+       321
+      ],
+      "read": [
+       160,
+       322
+      ]
+     },
+     {
+      "keep": [
+       160,
+       240
+      ],
+      "need": [
+       320,
+       480
+      ],
+      "read": [
+       320,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       80
+      ],
+      "need": [
+       0,
+       161
+      ],
+      "read": [
+       0,
+       168
+      ]
+     },
+     {
+      "keep": [
+       80,
+       160
+      ],
+      "need": [
+       160,
+       321
+      ],
+      "read": [
+       160,
+       328
+      ]
+     },
+     {
+      "keep": [
+       160,
+       240
+      ],
+      "need": [
+       320,
+       480
+      ],
+      "read": [
+       320,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.0419,
+   "tiles": 9,
+   "row_boundaries": [
+    0,
+    80,
+    160,
+    240
+   ],
+   "column_boundaries": [
+    0,
+    80,
+    160,
+    240
+   ],
+   "replicated_operators": 18,
+   "added_operators": {
+    "CONCATENATION": 4,
+    "RESHAPE": 10,
+    "SLICE": 17
+   },
+   "suffix_operators": 230,
+   "shared_constant_tensors": 2,
+   "shared_constant_bytes": 372,
+   "added_constant_bytes": 304,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c376_g4_packed": {
+   "cut": 376,
+   "grid": 4,
+   "layout": "packed",
+   "partition": "equal",
+   "group": "sweep",
+   "bytes": 1654976,
+   "sha256": "1084b3304933e7a1f75dc89717b60a8f89738bd7019872981b26425b8514607a",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       60
+      ],
+      "need": [
+       0,
+       121
+      ],
+      "read": [
+       0,
+       122
+      ]
+     },
+     {
+      "keep": [
+       60,
+       120
+      ],
+      "need": [
+       120,
+       241
+      ],
+      "read": [
+       120,
+       242
+      ]
+     },
+     {
+      "keep": [
+       120,
+       180
+      ],
+      "need": [
+       240,
+       361
+      ],
+      "read": [
+       240,
+       362
+      ]
+     },
+     {
+      "keep": [
+       180,
+       240
+      ],
+      "need": [
+       360,
+       480
+      ],
+      "read": [
+       360,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       60
+      ],
+      "need": [
+       0,
+       121
+      ],
+      "read": [
+       0,
+       128
+      ]
+     },
+     {
+      "keep": [
+       60,
+       120
+      ],
+      "need": [
+       120,
+       241
+      ],
+      "read": [
+       120,
+       248
+      ]
+     },
+     {
+      "keep": [
+       120,
+       180
+      ],
+      "need": [
+       240,
+       361
+      ],
+      "read": [
+       240,
+       368
+      ]
+     },
+     {
+      "keep": [
+       180,
+       240
+      ],
+      "need": [
+       360,
+       480
+      ],
+      "read": [
+       360,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.0631,
+   "tiles": 16,
+   "row_boundaries": [
+    0,
+    60,
+    120,
+    180,
+    240
+   ],
+   "column_boundaries": [
+    0,
+    60,
+    120,
+    180,
+    240
+   ],
+   "replicated_operators": 32,
+   "added_operators": {
+    "CONCATENATION": 5,
+    "RESHAPE": 17,
+    "SLICE": 31
+   },
+   "suffix_operators": 230,
+   "shared_constant_tensors": 2,
+   "shared_constant_bytes": 372,
+   "added_constant_bytes": 416,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c377_g2_packed": {
+   "cut": 377,
+   "grid": 2,
+   "layout": "packed",
+   "partition": "equal",
+   "group": "sweep",
+   "bytes": 1644496,
+   "sha256": "99c35391f414e37caa4604c968b412de09fc780eb4e9b3c86add97857b4c33b5",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       120
+      ],
+      "need": [
+       0,
+       243
+      ],
+      "read": [
+       0,
+       244
+      ]
+     },
+     {
+      "keep": [
+       120,
+       240
+      ],
+      "need": [
+       238,
+       480
+      ],
+      "read": [
+       238,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       120
+      ],
+      "need": [
+       0,
+       243
+      ],
+      "read": [
+       0,
+       248
+      ]
+     },
+     {
+      "keep": [
+       120,
+       240
+      ],
+      "need": [
+       238,
+       480
+      ],
+      "read": [
+       232,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.0462,
+   "tiles": 4,
+   "row_boundaries": [
+    0,
+    120,
+    240
+   ],
+   "column_boundaries": [
+    0,
+    120,
+    240
+   ],
+   "replicated_operators": 12,
+   "added_operators": {
+    "CONCATENATION": 3,
+    "RESHAPE": 5,
+    "SLICE": 8
+   },
+   "suffix_operators": 229,
+   "shared_constant_tensors": 4,
+   "shared_constant_bytes": 2164,
+   "added_constant_bytes": 208,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c377_g3_packed": {
+   "cut": 377,
+   "grid": 3,
+   "layout": "packed",
+   "partition": "equal",
+   "group": "sweep",
+   "bytes": 1650800,
+   "sha256": "f03e8d156c8e45e9022ab027cb0558e977db93a2420caa80d58a491d190a20fe",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       80
+      ],
+      "need": [
+       0,
+       163
+      ],
+      "read": [
+       0,
+       164
+      ]
+     },
+     {
+      "keep": [
+       80,
+       160
+      ],
+      "need": [
+       158,
+       323
+      ],
+      "read": [
+       158,
+       324
+      ]
+     },
+     {
+      "keep": [
+       160,
+       240
+      ],
+      "need": [
+       318,
+       480
+      ],
+      "read": [
+       318,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       80
+      ],
+      "need": [
+       0,
+       163
+      ],
+      "read": [
+       0,
+       168
+      ]
+     },
+     {
+      "keep": [
+       80,
+       160
+      ],
+      "need": [
+       158,
+       323
+      ],
+      "read": [
+       152,
+       328
+      ]
+     },
+     {
+      "keep": [
+       160,
+       240
+      ],
+      "need": [
+       318,
+       480
+      ],
+      "read": [
+       312,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.0933,
+   "tiles": 9,
+   "row_boundaries": [
+    0,
+    80,
+    160,
+    240
+   ],
+   "column_boundaries": [
+    0,
+    80,
+    160,
+    240
+   ],
+   "replicated_operators": 27,
+   "added_operators": {
+    "CONCATENATION": 4,
+    "RESHAPE": 10,
+    "SLICE": 18
+   },
+   "suffix_operators": 229,
+   "shared_constant_tensors": 4,
+   "shared_constant_bytes": 2164,
+   "added_constant_bytes": 416,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c377_g4_packed": {
+   "cut": 377,
+   "grid": 4,
+   "layout": "packed",
+   "partition": "equal",
+   "group": "sweep",
+   "bytes": 1658448,
+   "sha256": "4f7921abd56855688b3f8f531b178ecbc52d882b0b1be6d3930893688e2caaa6",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       60
+      ],
+      "need": [
+       0,
+       123
+      ],
+      "read": [
+       0,
+       124
+      ]
+     },
+     {
+      "keep": [
+       60,
+       120
+      ],
+      "need": [
+       118,
+       243
+      ],
+      "read": [
+       118,
+       244
+      ]
+     },
+     {
+      "keep": [
+       120,
+       180
+      ],
+      "need": [
+       238,
+       363
+      ],
+      "read": [
+       238,
+       364
+      ]
+     },
+     {
+      "keep": [
+       180,
+       240
+      ],
+      "need": [
+       358,
+       480
+      ],
+      "read": [
+       358,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       60
+      ],
+      "need": [
+       0,
+       123
+      ],
+      "read": [
+       0,
+       128
+      ]
+     },
+     {
+      "keep": [
+       60,
+       120
+      ],
+      "need": [
+       118,
+       243
+      ],
+      "read": [
+       112,
+       248
+      ]
+     },
+     {
+      "keep": [
+       120,
+       180
+      ],
+      "need": [
+       238,
+       363
+      ],
+      "read": [
+       232,
+       368
+      ]
+     },
+     {
+      "keep": [
+       180,
+       240
+      ],
+      "need": [
+       358,
+       480
+      ],
+      "read": [
+       352,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.1413,
+   "tiles": 16,
+   "row_boundaries": [
+    0,
+    60,
+    120,
+    180,
+    240
+   ],
+   "column_boundaries": [
+    0,
+    60,
+    120,
+    180,
+    240
+   ],
+   "replicated_operators": 48,
+   "added_operators": {
+    "CONCATENATION": 5,
+    "RESHAPE": 17,
+    "SLICE": 32
+   },
+   "suffix_operators": 229,
+   "shared_constant_tensors": 4,
+   "shared_constant_bytes": 2164,
+   "added_constant_bytes": 528,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c394_g2_packed": {
+   "cut": 394,
+   "grid": 2,
+   "layout": "packed",
+   "partition": "equal",
+   "group": "sweep",
+   "bytes": 1655024,
+   "sha256": "d8937d57db6de42de7ad55e7b0a393d672a205aa7b2e65eef0389e1d0b10a982",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       60
+      ],
+      "need": [
+       0,
+       257
+      ],
+      "read": [
+       0,
+       260
+      ]
+     },
+     {
+      "keep": [
+       60,
+       120
+      ],
+      "need": [
+       226,
+       480
+      ],
+      "read": [
+       224,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       60
+      ],
+      "need": [
+       0,
+       257
+      ],
+      "read": [
+       0,
+       264
+      ]
+     },
+     {
+      "keep": [
+       60,
+       120
+      ],
+      "need": [
+       226,
+       480
+      ],
+      "read": [
+       224,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.1646,
+   "tiles": 4,
+   "row_boundaries": [
+    0,
+    60,
+    120
+   ],
+   "column_boundaries": [
+    0,
+    60,
+    120
+   ],
+   "replicated_operators": 80,
+   "added_operators": {
+    "CONCATENATION": 3,
+    "RESHAPE": 5,
+    "SLICE": 8
+   },
+   "suffix_operators": 212,
+   "shared_constant_tensors": 30,
+   "shared_constant_bytes": 6708,
+   "added_constant_bytes": 272,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c394_g3_packed": {
+   "cut": 394,
+   "grid": 3,
+   "layout": "packed",
+   "partition": "equal",
+   "group": "sweep",
+   "bytes": 1675600,
+   "sha256": "9722949856d9f514907020c690d7529d4077ed57f01a3103e6644410f07f29fa",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       40
+      ],
+      "need": [
+       0,
+       177
+      ],
+      "read": [
+       0,
+       180
+      ]
+     },
+     {
+      "keep": [
+       40,
+       80
+      ],
+      "need": [
+       146,
+       337
+      ],
+      "read": [
+       144,
+       340
+      ]
+     },
+     {
+      "keep": [
+       80,
+       120
+      ],
+      "need": [
+       306,
+       480
+      ],
+      "read": [
+       304,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       40
+      ],
+      "need": [
+       0,
+       177
+      ],
+      "read": [
+       0,
+       184
+      ]
+     },
+     {
+      "keep": [
+       40,
+       80
+      ],
+      "need": [
+       146,
+       337
+      ],
+      "read": [
+       144,
+       344
+      ]
+     },
+     {
+      "keep": [
+       80,
+       120
+      ],
+      "need": [
+       306,
+       480
+      ],
+      "read": [
+       304,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.3417,
+   "tiles": 9,
+   "row_boundaries": [
+    0,
+    40,
+    80,
+    120
+   ],
+   "column_boundaries": [
+    0,
+    40,
+    80,
+    120
+   ],
+   "replicated_operators": 180,
+   "added_operators": {
+    "CONCATENATION": 4,
+    "RESHAPE": 10,
+    "SLICE": 18
+   },
+   "suffix_operators": 212,
+   "shared_constant_tensors": 30,
+   "shared_constant_bytes": 6708,
+   "added_constant_bytes": 512,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c394_g4_packed": {
+   "cut": 394,
+   "grid": 4,
+   "layout": "packed",
+   "partition": "equal",
+   "group": "sweep",
+   "bytes": 1702912,
+   "sha256": "e88b9e1da443c1bd5ae587326b2cdb4a23488c3fe5a2431a54003c640890a6aa",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       30
+      ],
+      "need": [
+       0,
+       137
+      ],
+      "read": [
+       0,
+       140
+      ]
+     },
+     {
+      "keep": [
+       30,
+       60
+      ],
+      "need": [
+       106,
+       257
+      ],
+      "read": [
+       104,
+       260
+      ]
+     },
+     {
+      "keep": [
+       60,
+       90
+      ],
+      "need": [
+       226,
+       377
+      ],
+      "read": [
+       224,
+       380
+      ]
+     },
+     {
+      "keep": [
+       90,
+       120
+      ],
+      "need": [
+       346,
+       480
+      ],
+      "read": [
+       344,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       30
+      ],
+      "need": [
+       0,
+       137
+      ],
+      "read": [
+       0,
+       144
+      ]
+     },
+     {
+      "keep": [
+       30,
+       60
+      ],
+      "need": [
+       106,
+       257
+      ],
+      "read": [
+       104,
+       264
+      ]
+     },
+     {
+      "keep": [
+       60,
+       90
+      ],
+      "need": [
+       226,
+       377
+      ],
+      "read": [
+       224,
+       384
+      ]
+     },
+     {
+      "keep": [
+       90,
+       120
+      ],
+      "need": [
+       346,
+       480
+      ],
+      "read": [
+       344,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.5312,
+   "tiles": 16,
+   "row_boundaries": [
+    0,
+    30,
+    60,
+    90,
+    120
+   ],
+   "column_boundaries": [
+    0,
+    30,
+    60,
+    90,
+    120
+   ],
+   "replicated_operators": 320,
+   "added_operators": {
+    "CONCATENATION": 5,
+    "RESHAPE": 17,
+    "SLICE": 32
+   },
+   "suffix_operators": 212,
+   "shared_constant_tensors": 30,
+   "shared_constant_bytes": 6708,
+   "added_constant_bytes": 624,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c395_g2_packed": {
+   "cut": 395,
+   "grid": 2,
+   "layout": "packed",
+   "partition": "equal",
+   "group": "sweep",
+   "bytes": 1655632,
+   "sha256": "1f719280697a60808e92bac63ac99712d1fb5b6928b2667e85517bd01bf52e67",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       60
+      ],
+      "need": [
+       0,
+       257
+      ],
+      "read": [
+       0,
+       260
+      ]
+     },
+     {
+      "keep": [
+       60,
+       120
+      ],
+      "need": [
+       226,
+       480
+      ],
+      "read": [
+       224,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       60
+      ],
+      "need": [
+       0,
+       257
+      ],
+      "read": [
+       0,
+       264
+      ]
+     },
+     {
+      "keep": [
+       60,
+       120
+      ],
+      "need": [
+       226,
+       480
+      ],
+      "read": [
+       224,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.1646,
+   "tiles": 4,
+   "row_boundaries": [
+    0,
+    60,
+    120
+   ],
+   "column_boundaries": [
+    0,
+    60,
+    120
+   ],
+   "replicated_operators": 84,
+   "added_operators": {
+    "CONCATENATION": 3,
+    "RESHAPE": 5,
+    "SLICE": 8
+   },
+   "suffix_operators": 211,
+   "shared_constant_tensors": 32,
+   "shared_constant_bytes": 7860,
+   "added_constant_bytes": 272,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c395_g3_packed": {
+   "cut": 395,
+   "grid": 3,
+   "layout": "packed",
+   "partition": "equal",
+   "group": "sweep",
+   "bytes": 1677040,
+   "sha256": "15e70872ee7326bd302db7389ba07dda9a8ab6cc7ddcaaaf1e2c304081c70425",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       40
+      ],
+      "need": [
+       0,
+       177
+      ],
+      "read": [
+       0,
+       180
+      ]
+     },
+     {
+      "keep": [
+       40,
+       80
+      ],
+      "need": [
+       146,
+       337
+      ],
+      "read": [
+       144,
+       340
+      ]
+     },
+     {
+      "keep": [
+       80,
+       120
+      ],
+      "need": [
+       306,
+       480
+      ],
+      "read": [
+       304,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       40
+      ],
+      "need": [
+       0,
+       177
+      ],
+      "read": [
+       0,
+       184
+      ]
+     },
+     {
+      "keep": [
+       40,
+       80
+      ],
+      "need": [
+       146,
+       337
+      ],
+      "read": [
+       144,
+       344
+      ]
+     },
+     {
+      "keep": [
+       80,
+       120
+      ],
+      "need": [
+       306,
+       480
+      ],
+      "read": [
+       304,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.3417,
+   "tiles": 9,
+   "row_boundaries": [
+    0,
+    40,
+    80,
+    120
+   ],
+   "column_boundaries": [
+    0,
+    40,
+    80,
+    120
+   ],
+   "replicated_operators": 189,
+   "added_operators": {
+    "CONCATENATION": 4,
+    "RESHAPE": 10,
+    "SLICE": 18
+   },
+   "suffix_operators": 211,
+   "shared_constant_tensors": 32,
+   "shared_constant_bytes": 7860,
+   "added_constant_bytes": 512,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c395_g4_packed": {
+   "cut": 395,
+   "grid": 4,
+   "layout": "packed",
+   "partition": "equal",
+   "group": "sweep",
+   "bytes": 1705536,
+   "sha256": "a7f9af06eb09c67a7b1a8babc2152a8ffc71b01c8abcdafb83efb3fedef5155d",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       30
+      ],
+      "need": [
+       0,
+       137
+      ],
+      "read": [
+       0,
+       140
+      ]
+     },
+     {
+      "keep": [
+       30,
+       60
+      ],
+      "need": [
+       106,
+       257
+      ],
+      "read": [
+       104,
+       260
+      ]
+     },
+     {
+      "keep": [
+       60,
+       90
+      ],
+      "need": [
+       226,
+       377
+      ],
+      "read": [
+       224,
+       380
+      ]
+     },
+     {
+      "keep": [
+       90,
+       120
+      ],
+      "need": [
+       346,
+       480
+      ],
+      "read": [
+       344,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       30
+      ],
+      "need": [
+       0,
+       137
+      ],
+      "read": [
+       0,
+       144
+      ]
+     },
+     {
+      "keep": [
+       30,
+       60
+      ],
+      "need": [
+       106,
+       257
+      ],
+      "read": [
+       104,
+       264
+      ]
+     },
+     {
+      "keep": [
+       60,
+       90
+      ],
+      "need": [
+       226,
+       377
+      ],
+      "read": [
+       224,
+       384
+      ]
+     },
+     {
+      "keep": [
+       90,
+       120
+      ],
+      "need": [
+       346,
+       480
+      ],
+      "read": [
+       344,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.5312,
+   "tiles": 16,
+   "row_boundaries": [
+    0,
+    30,
+    60,
+    90,
+    120
+   ],
+   "column_boundaries": [
+    0,
+    30,
+    60,
+    90,
+    120
+   ],
+   "replicated_operators": 336,
+   "added_operators": {
+    "CONCATENATION": 5,
+    "RESHAPE": 17,
+    "SLICE": 32
+   },
+   "suffix_operators": 211,
+   "shared_constant_tensors": 32,
+   "shared_constant_bytes": 7860,
+   "added_constant_bytes": 624,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c397_g2_packed": {
+   "cut": 397,
+   "grid": 2,
+   "layout": "packed",
+   "partition": "equal",
+   "group": "sweep",
+   "bytes": 1656848,
+   "sha256": "b89eb9558f24b7ddfaadf2d5885f9d9ae82119928efdc25a37f337e9cddec152",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       30
+      ],
+      "need": [
+       0,
+       261
+      ],
+      "read": [
+       0,
+       264
+      ]
+     },
+     {
+      "keep": [
+       30,
+       60
+      ],
+      "need": [
+       226,
+       480
+      ],
+      "read": [
+       224,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       30
+      ],
+      "need": [
+       0,
+       261
+      ],
+      "read": [
+       0,
+       264
+      ]
+     },
+     {
+      "keep": [
+       30,
+       60
+      ],
+      "need": [
+       226,
+       480
+      ],
+      "read": [
+       224,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.1736,
+   "tiles": 4,
+   "row_boundaries": [
+    0,
+    30,
+    60
+   ],
+   "column_boundaries": [
+    0,
+    30,
+    60
+   ],
+   "replicated_operators": 92,
+   "added_operators": {
+    "CONCATENATION": 3,
+    "RESHAPE": 5,
+    "SLICE": 8
+   },
+   "suffix_operators": 209,
+   "shared_constant_tensors": 36,
+   "shared_constant_bytes": 10580,
+   "added_constant_bytes": 272,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c397_g3_packed": {
+   "cut": 397,
+   "grid": 3,
+   "layout": "packed",
+   "partition": "equal",
+   "group": "sweep",
+   "bytes": 1679968,
+   "sha256": "6cd6a0dd0d1009de04dd2b376b4196c0b44db6878c2bb746a5721f32ff067af1",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       20
+      ],
+      "need": [
+       0,
+       181
+      ],
+      "read": [
+       0,
+       184
+      ]
+     },
+     {
+      "keep": [
+       20,
+       40
+      ],
+      "need": [
+       146,
+       341
+      ],
+      "read": [
+       144,
+       344
+      ]
+     },
+     {
+      "keep": [
+       40,
+       60
+      ],
+      "need": [
+       306,
+       480
+      ],
+      "read": [
+       304,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       20
+      ],
+      "need": [
+       0,
+       181
+      ],
+      "read": [
+       0,
+       184
+      ]
+     },
+     {
+      "keep": [
+       20,
+       40
+      ],
+      "need": [
+       146,
+       341
+      ],
+      "read": [
+       144,
+       344
+      ]
+     },
+     {
+      "keep": [
+       40,
+       60
+      ],
+      "need": [
+       306,
+       480
+      ],
+      "read": [
+       304,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.3611,
+   "tiles": 9,
+   "row_boundaries": [
+    0,
+    20,
+    40,
+    60
+   ],
+   "column_boundaries": [
+    0,
+    20,
+    40,
+    60
+   ],
+   "replicated_operators": 207,
+   "added_operators": {
+    "CONCATENATION": 4,
+    "RESHAPE": 10,
+    "SLICE": 18
+   },
+   "suffix_operators": 209,
+   "shared_constant_tensors": 36,
+   "shared_constant_bytes": 10580,
+   "added_constant_bytes": 512,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c397_g4_packed": {
+   "cut": 397,
+   "grid": 4,
+   "layout": "packed",
+   "partition": "equal",
+   "group": "sweep",
+   "bytes": 1710832,
+   "sha256": "4d7091ae49f30d0a1a7c85cd1dc1a9dda1377b727ab8e1f0f964f99c11995fbc",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       15
+      ],
+      "need": [
+       0,
+       141
+      ],
+      "read": [
+       0,
+       144
+      ]
+     },
+     {
+      "keep": [
+       15,
+       30
+      ],
+      "need": [
+       106,
+       261
+      ],
+      "read": [
+       104,
+       264
+      ]
+     },
+     {
+      "keep": [
+       30,
+       45
+      ],
+      "need": [
+       226,
+       381
+      ],
+      "read": [
+       224,
+       384
+      ]
+     },
+     {
+      "keep": [
+       45,
+       60
+      ],
+      "need": [
+       346,
+       480
+      ],
+      "read": [
+       344,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       15
+      ],
+      "need": [
+       0,
+       141
+      ],
+      "read": [
+       0,
+       144
+      ]
+     },
+     {
+      "keep": [
+       15,
+       30
+      ],
+      "need": [
+       106,
+       261
+      ],
+      "read": [
+       104,
+       264
+      ]
+     },
+     {
+      "keep": [
+       30,
+       45
+      ],
+      "need": [
+       226,
+       381
+      ],
+      "read": [
+       224,
+       384
+      ]
+     },
+     {
+      "keep": [
+       45,
+       60
+      ],
+      "need": [
+       346,
+       480
+      ],
+      "read": [
+       344,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.5625,
+   "tiles": 16,
+   "row_boundaries": [
+    0,
+    15,
+    30,
+    45,
+    60
+   ],
+   "column_boundaries": [
+    0,
+    15,
+    30,
+    45,
+    60
+   ],
+   "replicated_operators": 368,
+   "added_operators": {
+    "CONCATENATION": 5,
+    "RESHAPE": 17,
+    "SLICE": 32
+   },
+   "suffix_operators": 209,
+   "shared_constant_tensors": 36,
+   "shared_constant_bytes": 10580,
+   "added_constant_bytes": 624,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c436_g2_packed": {
+   "cut": 436,
+   "grid": 2,
+   "layout": "packed",
+   "partition": "equal",
+   "group": "sweep",
+   "bytes": 1680080,
+   "sha256": "03d3c6f7c01bd130ed7ea2b531847d81208aa6c648b0ba39ea810ddbb2c16864",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       30
+      ],
+      "need": [
+       0,
+       333
+      ],
+      "read": [
+       0,
+       336
+      ]
+     },
+     {
+      "keep": [
+       30,
+       60
+      ],
+      "need": [
+       154,
+       480
+      ],
+      "read": [
+       152,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       30
+      ],
+      "need": [
+       0,
+       333
+      ],
+      "read": [
+       0,
+       336
+      ]
+     },
+     {
+      "keep": [
+       30,
+       60
+      ],
+      "need": [
+       154,
+       480
+      ],
+      "read": [
+       152,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.9136,
+   "tiles": 4,
+   "row_boundaries": [
+    0,
+    30,
+    60
+   ],
+   "column_boundaries": [
+    0,
+    30,
+    60
+   ],
+   "replicated_operators": 248,
+   "added_operators": {
+    "CONCATENATION": 3,
+    "RESHAPE": 5,
+    "SLICE": 8
+   },
+   "suffix_operators": 170,
+   "shared_constant_tensors": 94,
+   "shared_constant_bytes": 39412,
+   "added_constant_bytes": 272,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c436_g3_packed": {
+   "cut": 436,
+   "grid": 3,
+   "layout": "packed",
+   "partition": "equal",
+   "group": "sweep",
+   "bytes": 1735344,
+   "sha256": "cbefe44f317baa79a4664a6c601986e2b05c3b27336c9b358b2f2a20591ea400",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       20
+      ],
+      "need": [
+       0,
+       253
+      ],
+      "read": [
+       0,
+       256
+      ]
+     },
+     {
+      "keep": [
+       20,
+       40
+      ],
+      "need": [
+       74,
+       413
+      ],
+      "read": [
+       72,
+       416
+      ]
+     },
+     {
+      "keep": [
+       40,
+       60
+      ],
+      "need": [
+       234,
+       480
+      ],
+      "read": [
+       232,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       20
+      ],
+      "need": [
+       0,
+       253
+      ],
+      "read": [
+       0,
+       256
+      ]
+     },
+     {
+      "keep": [
+       20,
+       40
+      ],
+      "need": [
+       74,
+       413
+      ],
+      "read": [
+       72,
+       416
+      ]
+     },
+     {
+      "keep": [
+       40,
+       60
+      ],
+      "need": [
+       234,
+       480
+      ],
+      "read": [
+       232,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 3.1211,
+   "tiles": 9,
+   "row_boundaries": [
+    0,
+    20,
+    40,
+    60
+   ],
+   "column_boundaries": [
+    0,
+    20,
+    40,
+    60
+   ],
+   "replicated_operators": 558,
+   "added_operators": {
+    "CONCATENATION": 4,
+    "RESHAPE": 10,
+    "SLICE": 18
+   },
+   "suffix_operators": 170,
+   "shared_constant_tensors": 94,
+   "shared_constant_bytes": 39412,
+   "added_constant_bytes": 512,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c436_g4_packed": {
+   "cut": 436,
+   "grid": 4,
+   "layout": "packed",
+   "partition": "equal",
+   "group": "sweep",
+   "bytes": 1811248,
+   "sha256": "9e4c38f44438c548cf4c48beddd725c50f7df0cd90bf8f2d3a4166dfb6621916",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       15
+      ],
+      "need": [
+       0,
+       213
+      ],
+      "read": [
+       0,
+       216
+      ]
+     },
+     {
+      "keep": [
+       15,
+       30
+      ],
+      "need": [
+       34,
+       333
+      ],
+      "read": [
+       32,
+       336
+      ]
+     },
+     {
+      "keep": [
+       30,
+       45
+      ],
+      "need": [
+       154,
+       453
+      ],
+      "read": [
+       152,
+       456
+      ]
+     },
+     {
+      "keep": [
+       45,
+       60
+      ],
+      "need": [
+       274,
+       480
+      ],
+      "read": [
+       272,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       15
+      ],
+      "need": [
+       0,
+       213
+      ],
+      "read": [
+       0,
+       216
+      ]
+     },
+     {
+      "keep": [
+       15,
+       30
+      ],
+      "need": [
+       34,
+       333
+      ],
+      "read": [
+       32,
+       336
+      ]
+     },
+     {
+      "keep": [
+       30,
+       45
+      ],
+      "need": [
+       154,
+       453
+      ],
+      "read": [
+       152,
+       456
+      ]
+     },
+     {
+      "keep": [
+       45,
+       60
+      ],
+      "need": [
+       274,
+       480
+      ],
+      "read": [
+       272,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 4.6225,
+   "tiles": 16,
+   "row_boundaries": [
+    0,
+    15,
+    30,
+    45,
+    60
+   ],
+   "column_boundaries": [
+    0,
+    15,
+    30,
+    45,
+    60
+   ],
+   "replicated_operators": 992,
+   "added_operators": {
+    "CONCATENATION": 5,
+    "RESHAPE": 17,
+    "SLICE": 32
+   },
+   "suffix_operators": 170,
+   "shared_constant_tensors": 94,
+   "shared_constant_bytes": 39412,
+   "added_constant_bytes": 624,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c437_g2_packed": {
+   "cut": 437,
+   "grid": 2,
+   "layout": "packed",
+   "partition": "equal",
+   "group": "sweep",
+   "bytes": 1680672,
+   "sha256": "5b7427fffae22629329b6e5fde37f57aa2dfa4919366011acfe63024a73d9f5b",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       30
+      ],
+      "need": [
+       0,
+       333
+      ],
+      "read": [
+       0,
+       336
+      ]
+     },
+     {
+      "keep": [
+       30,
+       60
+      ],
+      "need": [
+       154,
+       480
+      ],
+      "read": [
+       152,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       30
+      ],
+      "need": [
+       0,
+       333
+      ],
+      "read": [
+       0,
+       336
+      ]
+     },
+     {
+      "keep": [
+       30,
+       60
+      ],
+      "need": [
+       154,
+       480
+      ],
+      "read": [
+       152,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 1.9136,
+   "tiles": 4,
+   "row_boundaries": [
+    0,
+    30,
+    60
+   ],
+   "column_boundaries": [
+    0,
+    30,
+    60
+   ],
+   "replicated_operators": 252,
+   "added_operators": {
+    "CONCATENATION": 3,
+    "RESHAPE": 5,
+    "SLICE": 8
+   },
+   "suffix_operators": 169,
+   "shared_constant_tensors": 96,
+   "shared_constant_bytes": 43764,
+   "added_constant_bytes": 272,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c437_g3_packed": {
+   "cut": 437,
+   "grid": 3,
+   "layout": "packed",
+   "partition": "equal",
+   "group": "sweep",
+   "bytes": 1736784,
+   "sha256": "7b4989dcc8bd3e499a9e6ce840a6af9044d6191ac5daa610ac2575d83b2df56b",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       20
+      ],
+      "need": [
+       0,
+       253
+      ],
+      "read": [
+       0,
+       256
+      ]
+     },
+     {
+      "keep": [
+       20,
+       40
+      ],
+      "need": [
+       74,
+       413
+      ],
+      "read": [
+       72,
+       416
+      ]
+     },
+     {
+      "keep": [
+       40,
+       60
+      ],
+      "need": [
+       234,
+       480
+      ],
+      "read": [
+       232,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       20
+      ],
+      "need": [
+       0,
+       253
+      ],
+      "read": [
+       0,
+       256
+      ]
+     },
+     {
+      "keep": [
+       20,
+       40
+      ],
+      "need": [
+       74,
+       413
+      ],
+      "read": [
+       72,
+       416
+      ]
+     },
+     {
+      "keep": [
+       40,
+       60
+      ],
+      "need": [
+       234,
+       480
+      ],
+      "read": [
+       232,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 3.1211,
+   "tiles": 9,
+   "row_boundaries": [
+    0,
+    20,
+    40,
+    60
+   ],
+   "column_boundaries": [
+    0,
+    20,
+    40,
+    60
+   ],
+   "replicated_operators": 567,
+   "added_operators": {
+    "CONCATENATION": 4,
+    "RESHAPE": 10,
+    "SLICE": 18
+   },
+   "suffix_operators": 169,
+   "shared_constant_tensors": 96,
+   "shared_constant_bytes": 43764,
+   "added_constant_bytes": 512,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  },
+  "c437_g4_packed": {
+   "cut": 437,
+   "grid": 4,
+   "layout": "packed",
+   "partition": "equal",
+   "group": "sweep",
+   "bytes": 1813856,
+   "sha256": "584263555b86860adfbd8f1e47f8ed106911061bb3022546f87b1dc13ad4180e",
+   "windows": {
+    "rows": [
+     {
+      "keep": [
+       0,
+       15
+      ],
+      "need": [
+       0,
+       213
+      ],
+      "read": [
+       0,
+       216
+      ]
+     },
+     {
+      "keep": [
+       15,
+       30
+      ],
+      "need": [
+       34,
+       333
+      ],
+      "read": [
+       32,
+       336
+      ]
+     },
+     {
+      "keep": [
+       30,
+       45
+      ],
+      "need": [
+       154,
+       453
+      ],
+      "read": [
+       152,
+       456
+      ]
+     },
+     {
+      "keep": [
+       45,
+       60
+      ],
+      "need": [
+       274,
+       480
+      ],
+      "read": [
+       272,
+       480
+      ]
+     }
+    ],
+    "columns": [
+     {
+      "keep": [
+       0,
+       15
+      ],
+      "need": [
+       0,
+       213
+      ],
+      "read": [
+       0,
+       216
+      ]
+     },
+     {
+      "keep": [
+       15,
+       30
+      ],
+      "need": [
+       34,
+       333
+      ],
+      "read": [
+       32,
+       336
+      ]
+     },
+     {
+      "keep": [
+       30,
+       45
+      ],
+      "need": [
+       154,
+       453
+      ],
+      "read": [
+       152,
+       456
+      ]
+     },
+     {
+      "keep": [
+       45,
+       60
+      ],
+      "need": [
+       274,
+       480
+      ],
+      "read": [
+       272,
+       480
+      ]
+     }
+    ]
+   },
+   "input_pixels_read_ratio": 4.6225,
+   "tiles": 16,
+   "row_boundaries": [
+    0,
+    15,
+    30,
+    45,
+    60
+   ],
+   "column_boundaries": [
+    0,
+    15,
+    30,
+    45,
+    60
+   ],
+   "replicated_operators": 1008,
+   "added_operators": {
+    "CONCATENATION": 5,
+    "RESHAPE": 17,
+    "SLICE": 32
+   },
+   "suffix_operators": 169,
+   "shared_constant_tensors": 96,
+   "shared_constant_bytes": 43764,
+   "added_constant_bytes": 624,
+   "interface": {
+    "inputs": 1,
+    "outputs": 3,
+    "signatures": [
+     "serving_default"
+    ]
+   }
+  }
+ }
+}

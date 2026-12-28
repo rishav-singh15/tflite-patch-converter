@@ -1,0 +1,9 @@
+model,mode,sram_kib,estimated_ms,max_pool_operations,cpu_operators
+fixture_pool,Size,22.546875,0.714235,2,0
+fixture_pool,Performance,56.625,0.283527,2,0
+fixture_pool_g2,Size,31.53125,0.627845,8,0
+fixture_pool_g2,Performance,42.1875,0.59294,8,0
+fixture_pool_g3,Size,30.125,0.838823,18,0
+fixture_pool_g3,Performance,41.296875,0.85417,18,0
+fixture_pool_g4,Size,28.03125,1.195675,32,0
+fixture_pool_g4,Performance,37.1875,1.206635,32,0

@@ -1,0 +1,1001 @@
+{
+ "run_id": "20261226T071318Z",
+ "started_utc": "2026-12-26T07:13:18+00:00",
+ "seconds": 1332,
+ "command": [
+  "python",
+  "scripts/reproduce.py",
+  "--model",
+  "$MODEL",
+  "--config",
+  "$INI",
+  "--cuts",
+  "378",
+  "379",
+  "396",
+  "--grids",
+  "2",
+  "3",
+  "4",
+  "--kernels",
+  "builtin",
+  "reference",
+  "xnnpack",
+  "--extended",
+  "--photos",
+  "$PHOTOS",
+  "--out",
+  "build/fresh"
+ ],
+ "inputs": {
+  "model": {
+   "file": "st_yoloxn_d100_w025_coco_person_480x480x3_w8a8_ptq.tflite",
+   "bytes": 1637368,
+   "sha256": "6c2ccc8d146ac0849406ed8207e30a5e4cc80df2ffbfb15b7cc15ac9e9c5078d"
+  },
+  "config": {
+   "file": "himax_vela.ini",
+   "bytes": 889,
+   "sha256": "2b5eb919cdf2ebc021bdf9556e10b329c375765aeed00c09a97b84e4ed356e41"
+  }
+ },
+ "source_sha256": {
+  "scripts/make_fixtures.py": "0ace0574192c82b931e6d460705d3859775a578fb140ce78cd77e2a5d89b6cdc",
+  "scripts/reproduce.py": "84d0801fb5b195a0fdf60c63a3d43fcd0d9645af900a7d7eb24d82b654797423",
+  "src/tflite_patch/__init__.py": "6018c9a9aa6df52554a4744ceb284efe8ec53e162a07869209f230cc4d9e9e5d",
+  "src/tflite_patch/__main__.py": "f22c6e9fb142c6e37da661df048319addbb0a14bd8876ad958bfa8c254fd1647",
+  "src/tflite_patch/equivalence.py": "4e03caecc8984ec52d94ac29121f2ba5fa41cd6d04e4a220091b330cf1e543a3",
+  "src/tflite_patch/geometry.py": "a75a3d2e41bfb4eb273b3dd1123b8317173cf26f56ec3ab396eb84da8e55939e",
+  "src/tflite_patch/graph.py": "d74bc43f064b75f888aa6b56d2f5bbbfd13e62bbb8216f624ac5c17858abe356",
+  "src/tflite_patch/rewrite.py": "86b4133326407f984939ddc764b44885e9157f4e9652eb9e8b992bf4a147e41a",
+  "src/tflite_patch/vela.py": "2ccc8f728560e15327277b0f2615f6a2b10c85b2f43f86b26ab59366966c7ce5",
+  "tests/conftest.py": "168d25950ea7bfbf432cef1ad41be31a90336e4d4825ac30c035d0f529f5b893",
+  "tests/test_cli.py": "1b5764ee58e3a92122e73e27a39d8682195b5434331956804e42438f361081ee",
+  "tests/test_equivalence.py": "abf51d5e7470b603e8d72f8d8394d70496ea67eb93b0c2f189981025d7041b90",
+  "tests/test_geometry.py": "939d918a32f8b12414811b86efff8334b4ce297e8020c2c00740bba068fb2a0f",
+  "tests/test_graph.py": "e9365cff78fda77484e3319871099d9aed99fe023fe1a77dc67856fec341bd54",
+  "tests/test_reproduce.py": "5b02ae4e5bf9d05e172e1857111cbe9ffaba8625484c50bf16d3448f9da1af1e",
+  "tests/test_review.py": "607f04ddde26e75cc8bd5fc2f2b401719e7c2a37d4225473748bf69f78895921",
+  "tests/test_rewrite.py": "3af716e92b8c3f53307a57d4b1acfab80382c5d1e1af2a1c40d789e805856408",
+  "tests/test_st_model.py": "1ae0deca5da3cfec61f5f9254e939ddf6fa80a1f9eeeadd5009e811c10a616ac",
+  "tests/test_vela.py": "a9084289a41cea628478ca19ba00aee30b55ea848222e286804d869b2a469581"
+ },
+ "environment": {
+  "python": "3.12.3",
+  "system": "Linux",
+  "machine": "x86_64",
+  "ethos-u-vela": "5.1.0",
+  "ai-edge-litert": "2.5.0",
+  "flatbuffers": "26.12.11",
+  "numpy": "2.4.6"
+ },
+ "models": {
+  "original": {
+   "file": "models/original.tflite",
+   "bytes": 1637368,
+   "sha256": "6c2ccc8d146ac0849406ed8207e30a5e4cc80df2ffbfb15b7cc15ac9e9c5078d"
+  },
+  "c378_g2_plain": {
+   "file": "models/c378_g2_plain.tflite",
+   "bytes": 1644064,
+   "sha256": "7856502d8120b454403dfe43bdac8d74135aad8cc0587b2ee116b514f5885acb"
+  },
+  "c378_g3_plain": {
+   "file": "models/c378_g3_plain.tflite",
+   "bytes": 1649984,
+   "sha256": "11311917c31865d310893eea355b0df2d45f8e2c8b8f3de51ddbd4048a5f96d5"
+  },
+  "c378_g4_plain": {
+   "file": "models/c378_g4_plain.tflite",
+   "bytes": 1657552,
+   "sha256": "3cf5c414dbeb579409cd270edb628188f400712ab0f40786f02be1bd44680e46"
+  },
+  "c379_g2_plain": {
+   "file": "models/c379_g2_plain.tflite",
+   "bytes": 1644672,
+   "sha256": "0679fac3b3756202eec21c9f7851e96b8be6de5ea0dfa50f7d6368c5954aa20e"
+  },
+  "c379_g3_plain": {
+   "file": "models/c379_g3_plain.tflite",
+   "bytes": 1651424,
+   "sha256": "a61532aece30990725587fb940a66e0bbe51854f37a404bb8944532f7c3ccd3f"
+  },
+  "c379_g4_plain": {
+   "file": "models/c379_g4_plain.tflite",
+   "bytes": 1660176,
+   "sha256": "d1b76f100944d7362fd6d916af335bc5444272bb4385bda272583c17a5d8d9c9"
+  },
+  "c396_g2_plain": {
+   "file": "models/c396_g2_plain.tflite",
+   "bytes": 1654800,
+   "sha256": "7f0c0e0f4db163f391c736d3839091eff33ad3df9061e43324b029c3003f9194"
+  },
+  "c396_g3_plain": {
+   "file": "models/c396_g3_plain.tflite",
+   "bytes": 1675616,
+   "sha256": "7fce9c417bfb6425d3e8f4191a2ec351a8a10a87da54eaf0de3a66c943878cf5"
+  },
+  "c396_g4_plain": {
+   "file": "models/c396_g4_plain.tflite",
+   "bytes": 1704048,
+   "sha256": "5db6ac4d09758c72f0dde3a2aa334820290b21815e2f326820eac9159ca02a60"
+  },
+  "c378_g2_packed": {
+   "file": "models/c378_g2_packed.tflite",
+   "bytes": 1645104,
+   "sha256": "a76586013fed4295c1f4a3091d87dea7c551cf542f9603d8d385c021f6bc9d65"
+  },
+  "c378_g3_packed": {
+   "file": "models/c378_g3_packed.tflite",
+   "bytes": 1652272,
+   "sha256": "87de5b03fdad6b46ac1852967e72ae08e239db5546b90982b6e2898b3dd71658"
+  },
+  "c378_g4_packed": {
+   "file": "models/c378_g4_packed.tflite",
+   "bytes": 1661120,
+   "sha256": "97245c7407225bf3db0cd7438581f468477812755bc24b071d16246b2d4b024f"
+  },
+  "c379_g2_packed": {
+   "file": "models/c379_g2_packed.tflite",
+   "bytes": 1645712,
+   "sha256": "2f1e74eaf0acf2d7d1a9840eacbffaabf8c9d41d341c2dbe0faa2ae836a2e65c"
+  },
+  "c379_g3_packed": {
+   "file": "models/c379_g3_packed.tflite",
+   "bytes": 1653712,
+   "sha256": "c51e8566be7b39a208d0a620293f9282f588a8c8fa85ab2c14adcdae248850e8"
+  },
+  "c379_g4_packed": {
+   "file": "models/c379_g4_packed.tflite",
+   "bytes": 1663744,
+   "sha256": "1ac22666901a56bcf14a19735857570bea2589228c9c3bf9c56289ae9c4e1103"
+  },
+  "c396_g2_packed": {
+   "file": "models/c396_g2_packed.tflite",
+   "bytes": 1656256,
+   "sha256": "23933adf44f81e0dee06e6eea94e7d8fe821753f934119ace49e1fd209a24454"
+  },
+  "c396_g3_packed": {
+   "file": "models/c396_g3_packed.tflite",
+   "bytes": 1678512,
+   "sha256": "d3020d2fcca41e1fbc09d564e1a1d4b3a1279d4db0b5d33578d22093950533d1"
+  },
+  "c396_g4_packed": {
+   "file": "models/c396_g4_packed.tflite",
+   "bytes": 1708224,
+   "sha256": "f3e12fbdd5447ab11569a70f3fa4d9f6edeba2cab7d9c7fe00e0623d71035e64"
+  },
+  "c396_g3_plain_balanced": {
+   "file": "models/c396_g3_plain_balanced.tflite",
+   "bytes": 1675984,
+   "sha256": "458734e4fd089b0b87535842a53768577df3a17cf94ee0908c77637f03bd426f"
+  },
+  "c396_g4_plain_balanced": {
+   "file": "models/c396_g4_plain_balanced.tflite",
+   "bytes": 1703872,
+   "sha256": "112e9f35dcd74b072c326610fe6d606809fc4799e4619136d498c60bf9d81edc"
+  },
+  "c396_g3_packed_balanced": {
+   "file": "models/c396_g3_packed_balanced.tflite",
+   "bytes": 1678336,
+   "sha256": "c77680923e4f013d2234e6ef73bde015843143135de2be6741d5b95aed1ab42b"
+  },
+  "c396_g4_packed_balanced": {
+   "file": "models/c396_g4_packed_balanced.tflite",
+   "bytes": 1707536,
+   "sha256": "feca891b8e3b6433f83aae47a7b1d4964885b557d48a082a6853e58ecf6c2c26"
+  },
+  "c376_g2_packed": {
+   "file": "models/c376_g2_packed.tflite",
+   "bytes": 1643840,
+   "sha256": "dc9cdb6b5e865087765c097f084db265ce3573668bc0881a45b811f1aeae6e4a"
+  },
+  "c376_g3_packed": {
+   "file": "models/c376_g3_packed.tflite",
+   "bytes": 1648496,
+   "sha256": "b020b8a8e9f1b1a2585d5fd1e6f057f758c64d89876c330a9aa2d8571c9dc091"
+  },
+  "c376_g4_packed": {
+   "file": "models/c376_g4_packed.tflite",
+   "bytes": 1654976,
+   "sha256": "1084b3304933e7a1f75dc89717b60a8f89738bd7019872981b26425b8514607a"
+  },
+  "c377_g2_packed": {
+   "file": "models/c377_g2_packed.tflite",
+   "bytes": 1644496,
+   "sha256": "99c35391f414e37caa4604c968b412de09fc780eb4e9b3c86add97857b4c33b5"
+  },
+  "c377_g3_packed": {
+   "file": "models/c377_g3_packed.tflite",
+   "bytes": 1650800,
+   "sha256": "f03e8d156c8e45e9022ab027cb0558e977db93a2420caa80d58a491d190a20fe"
+  },
+  "c377_g4_packed": {
+   "file": "models/c377_g4_packed.tflite",
+   "bytes": 1658448,
+   "sha256": "4f7921abd56855688b3f8f531b178ecbc52d882b0b1be6d3930893688e2caaa6"
+  },
+  "c394_g2_packed": {
+   "file": "models/c394_g2_packed.tflite",
+   "bytes": 1655024,
+   "sha256": "d8937d57db6de42de7ad55e7b0a393d672a205aa7b2e65eef0389e1d0b10a982"
+  },
+  "c394_g3_packed": {
+   "file": "models/c394_g3_packed.tflite",
+   "bytes": 1675600,
+   "sha256": "9722949856d9f514907020c690d7529d4077ed57f01a3103e6644410f07f29fa"
+  },
+  "c394_g4_packed": {
+   "file": "models/c394_g4_packed.tflite",
+   "bytes": 1702912,
+   "sha256": "e88b9e1da443c1bd5ae587326b2cdb4a23488c3fe5a2431a54003c640890a6aa"
+  },
+  "c395_g2_packed": {
+   "file": "models/c395_g2_packed.tflite",
+   "bytes": 1655632,
+   "sha256": "1f719280697a60808e92bac63ac99712d1fb5b6928b2667e85517bd01bf52e67"
+  },
+  "c395_g3_packed": {
+   "file": "models/c395_g3_packed.tflite",
+   "bytes": 1677040,
+   "sha256": "15e70872ee7326bd302db7389ba07dda9a8ab6cc7ddcaaaf1e2c304081c70425"
+  },
+  "c395_g4_packed": {
+   "file": "models/c395_g4_packed.tflite",
+   "bytes": 1705536,
+   "sha256": "a7f9af06eb09c67a7b1a8babc2152a8ffc71b01c8abcdafb83efb3fedef5155d"
+  },
+  "c397_g2_packed": {
+   "file": "models/c397_g2_packed.tflite",
+   "bytes": 1656848,
+   "sha256": "b89eb9558f24b7ddfaadf2d5885f9d9ae82119928efdc25a37f337e9cddec152"
+  },
+  "c397_g3_packed": {
+   "file": "models/c397_g3_packed.tflite",
+   "bytes": 1679968,
+   "sha256": "6cd6a0dd0d1009de04dd2b376b4196c0b44db6878c2bb746a5721f32ff067af1"
+  },
+  "c397_g4_packed": {
+   "file": "models/c397_g4_packed.tflite",
+   "bytes": 1710832,
+   "sha256": "4d7091ae49f30d0a1a7c85cd1dc1a9dda1377b727ab8e1f0f964f99c11995fbc"
+  },
+  "c436_g2_packed": {
+   "file": "models/c436_g2_packed.tflite",
+   "bytes": 1680080,
+   "sha256": "03d3c6f7c01bd130ed7ea2b531847d81208aa6c648b0ba39ea810ddbb2c16864"
+  },
+  "c436_g3_packed": {
+   "file": "models/c436_g3_packed.tflite",
+   "bytes": 1735344,
+   "sha256": "cbefe44f317baa79a4664a6c601986e2b05c3b27336c9b358b2f2a20591ea400"
+  },
+  "c436_g4_packed": {
+   "file": "models/c436_g4_packed.tflite",
+   "bytes": 1811248,
+   "sha256": "9e4c38f44438c548cf4c48beddd725c50f7df0cd90bf8f2d3a4166dfb6621916"
+  },
+  "c437_g2_packed": {
+   "file": "models/c437_g2_packed.tflite",
+   "bytes": 1680672,
+   "sha256": "5b7427fffae22629329b6e5fde37f57aa2dfa4919366011acfe63024a73d9f5b"
+  },
+  "c437_g3_packed": {
+   "file": "models/c437_g3_packed.tflite",
+   "bytes": 1736784,
+   "sha256": "7b4989dcc8bd3e499a9e6ce840a6af9044d6191ac5daa610ac2575d83b2df56b"
+  },
+  "c437_g4_packed": {
+   "file": "models/c437_g4_packed.tflite",
+   "bytes": 1813856,
+   "sha256": "584263555b86860adfbd8f1e47f8ed106911061bb3022546f87b1dc13ad4180e"
+  }
+ },
+ "vela_runs": [
+  {
+   "variant": "original",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/original.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/original/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "677ba065a7fb4a6ae2bfe6728422312462ee9eb9150e68ee58b8b67ab8c180b6",
+   "compiled_sha256": "304135fb56c22dd810cd04f8c58de694fced89d827d6885e878446b97390b336"
+  },
+  {
+   "variant": "original",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/original.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/original/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "2a4628683abf80e361ab1baf8e3776e02d161742a2d305b237ef98b70feaffba",
+   "compiled_sha256": "6ff143d90018b9185a153bec51bc0063fa7d1b80351d34cd0addc3777a4ee804"
+  },
+  {
+   "variant": "c378_g2_plain",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c378_g2_plain.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c378_g2_plain/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "41a802fbd6fb04345278a0bb030c04465574309189402a1256f145534c64d67d",
+   "compiled_sha256": "5ae61ae8173e44c53572a208dd7e20db618b537eaa07250c424f2bca63ac6216"
+  },
+  {
+   "variant": "c378_g2_plain",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c378_g2_plain.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c378_g2_plain/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "c705095b846acb616aac95fba8ef78bcced40ddf5e8236c5c49390d835872c51",
+   "compiled_sha256": "b5103a543710e25eeb3a2f4117ad715d2302c0fec4d3ac3abfa5b5518bb11270"
+  },
+  {
+   "variant": "c378_g3_plain",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c378_g3_plain.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c378_g3_plain/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "c8fe2a404b17a6a27de4fa125c97d9e7cceadeeef5acfeb1d48ade6fca95f993",
+   "compiled_sha256": "d89bdd39359de60105dd5762cd9fe20ae0d4ab9fbf883846ab41dd0f163f5898"
+  },
+  {
+   "variant": "c378_g3_plain",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c378_g3_plain.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c378_g3_plain/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "b134b63524dc8f825b8e5a098a79d518d4a444ebd2d9210e2ac08918e31d3d7c",
+   "compiled_sha256": "6d791b2cd714d2a2414fe30322aa2e4b787472a6c3b945e4a9c9894ccfb8f487"
+  },
+  {
+   "variant": "c378_g4_plain",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c378_g4_plain.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c378_g4_plain/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "85594116d35d15ddd80a627191332c38461378656e3604196eb6a131b409e5e7",
+   "compiled_sha256": "a34632d19cc6aac1a0c332eec0c31edc1ac6bbe5a19562609ba457acfa96b9f8"
+  },
+  {
+   "variant": "c378_g4_plain",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c378_g4_plain.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c378_g4_plain/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "2bd3b3c99e0c30cd3e71f0074f834182a38969aef0b7068fb35fba519f14db77",
+   "compiled_sha256": "49356c66adab17bb3646caaaac032f2ae46ed4308d373bd9c448a8cfad671b02"
+  },
+  {
+   "variant": "c379_g2_plain",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c379_g2_plain.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c379_g2_plain/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "79d130937b771239bf0763e958222b40605271b140a544cd4bb454be4cb2a5dc",
+   "compiled_sha256": "c98318299bda914975697ffc344d1ee11ab121a465c79f93f48356dac542cbae"
+  },
+  {
+   "variant": "c379_g2_plain",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c379_g2_plain.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c379_g2_plain/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "18a103cf11dfe980d0f85ae77260b58a6f1077ec3bfd2b96d5b0c30730ec4f33",
+   "compiled_sha256": "716394b296b5def1d0709b8724bc13bc2b1929cd53812e17718792d18692edc6"
+  },
+  {
+   "variant": "c379_g3_plain",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c379_g3_plain.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c379_g3_plain/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "77d5cf143fe61cdb240c9b6092f03c8b3df05d425abe57e2d46c9935047ae693",
+   "compiled_sha256": "f3a11f4210c377bbb5947a88edeba6ed963648e8b806f01bfd86e45702b4d432"
+  },
+  {
+   "variant": "c379_g3_plain",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c379_g3_plain.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c379_g3_plain/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "78b25868243f855174d5eaaaa0b78220b0870c1bada1b556dc3a769a4d66188c",
+   "compiled_sha256": "e5b0e6cf85e0c8040063e76082a866457a48d5998d13893a6eeae3dc22fa9be4"
+  },
+  {
+   "variant": "c379_g4_plain",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c379_g4_plain.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c379_g4_plain/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "d6fa08c151375cd502a550bd0c49e22120817ccc0d69c0236ddb48c67d9c5969",
+   "compiled_sha256": "e2bea8a507f16c8ac0fa8f64699f4b12b592a4478b06fe642631876bded4c07b"
+  },
+  {
+   "variant": "c379_g4_plain",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c379_g4_plain.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c379_g4_plain/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "56b4975b05e802ddd4035e3fd07ec00a1f4eac8c063efbe5e806d0245a1fbecc",
+   "compiled_sha256": "384449fa618added4f2f572a0ff5a3f0a1981010cc23053f72d165190c355c06"
+  },
+  {
+   "variant": "c396_g2_plain",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c396_g2_plain.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c396_g2_plain/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "86f32fe80a793d44dc0263ae2426801594c3bed57de23449cf732cb58c2dde90",
+   "compiled_sha256": "44985fd9e7ce7a1e3e673d8c9a06e3dfd6b2a133235c9c5668cc016d7a7f2b07"
+  },
+  {
+   "variant": "c396_g2_plain",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c396_g2_plain.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c396_g2_plain/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "aa65e722d655c963199bf9c9bbbc7da7c3c8b49cda05c8988543052a6d6cddf6",
+   "compiled_sha256": "5d6876a9c685786d79422d99501cc94fe391ba51d796e94c9acfce81259150f6"
+  },
+  {
+   "variant": "c396_g3_plain",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c396_g3_plain.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c396_g3_plain/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "6d76661b15561050ab80fa057e7b4747b3c985d0b71080718015767ea9edbe7d",
+   "compiled_sha256": "4a96eaa13ea743b5de96171c8c9ba6739223c5502b2e2858327390e968197387"
+  },
+  {
+   "variant": "c396_g3_plain",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c396_g3_plain.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c396_g3_plain/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "1dea7876cdb02a842198b1bb7d7189fc20b97e07ddc37b0bb3263544473d28f1",
+   "compiled_sha256": "ac1250c52cf9358bca58170bfc5861a4e1f265a277b832444ba029127786acec"
+  },
+  {
+   "variant": "c396_g4_plain",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c396_g4_plain.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c396_g4_plain/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "33b232e4751145c38250730b15046675ef45a707f2aa2278d3cb435b3664a1df",
+   "compiled_sha256": "cc5e387acdc90ca1f7034e7c80c7e3bcd30b2a33ae877c22125f120f1d6eb49d"
+  },
+  {
+   "variant": "c396_g4_plain",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c396_g4_plain.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c396_g4_plain/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "491aac54183418293fdcfbc76b184c916d40209ff8d7e54b576c537aeadd9b6c",
+   "compiled_sha256": "7558fa2e275a206a6050bb1750a6cc26f63fece8cb4dbdc5f33edef718dcd08d"
+  },
+  {
+   "variant": "c378_g2_packed",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c378_g2_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c378_g2_packed/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "747f51c37ec1ac2af0791c4e17db532e2019d1bd44afd2f17afb87daa2bb2070",
+   "compiled_sha256": "3315a3b303efb87a2e55c984aa5df708cff7ce09e492e4b28b974d304db6d221"
+  },
+  {
+   "variant": "c378_g2_packed",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c378_g2_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c378_g2_packed/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "ef930d270540d8d087caa3737a3ac6ea8a8e7880dd928e410a08de56c5b99977",
+   "compiled_sha256": "57f9e33e1368ed55a26c7c4383f68e2f7fc3b8b029b4476cfeabbf2540cd56f1"
+  },
+  {
+   "variant": "c378_g3_packed",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c378_g3_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c378_g3_packed/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "55ef95deefe756b9217372d8ba8a79c3961742f430e80a33f3ca5c1425fe263f",
+   "compiled_sha256": "786f7f8962689133907f997d0ca711e38c9cebc8692352e702a2625b8ce97cdc"
+  },
+  {
+   "variant": "c378_g3_packed",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c378_g3_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c378_g3_packed/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "3a4b877e7b40569f7841c36b73347dd132e5fb5bcf28fe592be13750304e618d",
+   "compiled_sha256": "03117cf78ff903aa981ffa8dc77e01b4e41c575bb31126bcb679e7a2d8b4ed7e"
+  },
+  {
+   "variant": "c378_g4_packed",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c378_g4_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c378_g4_packed/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "e3dcee31d623f305be29038df308af15d50d5f496e8670769286d1d6d3ebadb1",
+   "compiled_sha256": "77681694caf5b350c1bae58d7b6fd787dfc1766a2fa7e461810ca73fddaa022c"
+  },
+  {
+   "variant": "c378_g4_packed",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c378_g4_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c378_g4_packed/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "13c1166e92a2f66ee37af5f9bd5df09bca0ac544bc32600a47cdfce3a710c786",
+   "compiled_sha256": "4404869f7d9a0a5a2cce2469f505ada428988bbd2551ebc27b82a040ed3c732f"
+  },
+  {
+   "variant": "c379_g2_packed",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c379_g2_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c379_g2_packed/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "c8ec6b89913b0af31f07d59723069a1e646b207356000c64e790f6b2f4771bae",
+   "compiled_sha256": "2170dbb49e739ac6d0f9d3f3c242a28f1b5aa2303d059384351011b6d283ac56"
+  },
+  {
+   "variant": "c379_g2_packed",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c379_g2_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c379_g2_packed/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "1400a86cffbac6c9cf97108be70e6fd3067c64a832e10f19fdfee09ed5dd01c2",
+   "compiled_sha256": "427bf361f0c18fad221d2357d728b953c1aa43bb2390667752fc0a67aa3b9e50"
+  },
+  {
+   "variant": "c379_g3_packed",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c379_g3_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c379_g3_packed/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "63b4c289dc6af7b98a973c6b5f97aa553c4498bf017956f91cec0dc4d460e744",
+   "compiled_sha256": "54d085f02cd553e461ad59c49fb2788bc31d81af6424901476d9717c47d4aba8"
+  },
+  {
+   "variant": "c379_g3_packed",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c379_g3_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c379_g3_packed/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "9371512ae5c01451b81e6a7f39b708a305a769f03ee520efefec6c49ddbafe25",
+   "compiled_sha256": "2527fc78df43459653dab58f01d52e8fb8ddcdb3e1ea9e35c37e084091f7c6d9"
+  },
+  {
+   "variant": "c379_g4_packed",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c379_g4_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c379_g4_packed/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "c34b2b8f801e3af8962632ae6d7c47e1a8b9fc8f69c12cbdd1b1736250659d6b",
+   "compiled_sha256": "823f97063b96fef6484c953757e6df0575d7518591bf5e9e24543f7565a23d32"
+  },
+  {
+   "variant": "c379_g4_packed",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c379_g4_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c379_g4_packed/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "2dd85a89a08908c955f16dceb9c25eed72f8e7ae9447201e4510667c138de4e9",
+   "compiled_sha256": "951c05a841e43cb4a19f802fe2a36baf4bfdcf6789da384a3764af8408bec02d"
+  },
+  {
+   "variant": "c396_g2_packed",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c396_g2_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c396_g2_packed/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "a654b51b9e4a1664b24dfee1ffb26e02e798501354765d1815274c893e964302",
+   "compiled_sha256": "7e2e24d3a051500c535e9bb9626b92ec1a7cad0de55bd5854dc45dbfb96e1f8f"
+  },
+  {
+   "variant": "c396_g2_packed",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c396_g2_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c396_g2_packed/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "120b3516c9572b169a793d0a1cf14f7533cec3a782be91850e91a34d9d064574",
+   "compiled_sha256": "65cb876ff527999e57a58752f772952a0199305fb52c28979506677bd936f4c1"
+  },
+  {
+   "variant": "c396_g3_packed",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c396_g3_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c396_g3_packed/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "0b8d53933754a5a154180eb62e5a8834788138a47722a729d6bd955ad9c9e2a4",
+   "compiled_sha256": "d402de08e14f545a45ebaf00fa3b7ab40dd0f155bdd76ef79c8e2bb79d2478b9"
+  },
+  {
+   "variant": "c396_g3_packed",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c396_g3_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c396_g3_packed/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "6803b48ced30d0e497d54c1a3c416346a436ec2c36428c0f679331985091d832",
+   "compiled_sha256": "0269f2aa93e4a2c527f51b3b3c42476f8fbcd8ce2b25af0ce8947367a57254a6"
+  },
+  {
+   "variant": "c396_g4_packed",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c396_g4_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c396_g4_packed/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "b5e6180d9e072395b76149c5da56593be39c1cb39aa48fc1bf5bb06404ab7150",
+   "compiled_sha256": "7e9a0020d6a3702b46cb734633fd6bc8252038f54a5f60ef1b5da06eb644d3ae"
+  },
+  {
+   "variant": "c396_g4_packed",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c396_g4_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c396_g4_packed/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "3620751e95ec5af5d90212b8748ed104136dc29db0defc530514a17331df0fd5",
+   "compiled_sha256": "72a15c5c30231b78ce588ee98f0b20382fcee5679f9f8be545d4af42819c81ba"
+  },
+  {
+   "variant": "c396_g3_plain_balanced",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c396_g3_plain_balanced.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c396_g3_plain_balanced/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "cc93a4ec000962daa809cc776a0f3852a14a8719350adbac0b066ab104ad784c",
+   "compiled_sha256": "f2623fd1dca8df50d94d2c70b63412346b053159a2ca615f9e272b9fc197476f"
+  },
+  {
+   "variant": "c396_g3_plain_balanced",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c396_g3_plain_balanced.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c396_g3_plain_balanced/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "620f14aaaf59a0543575a03aa09a2d35b1f3a2111bf2cd5db87f92f9a03b9d21",
+   "compiled_sha256": "f3aadda49dfbf077e196ce9b62f1ece41b1769349af6194aca2b12f939de5d08"
+  },
+  {
+   "variant": "c396_g4_plain_balanced",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c396_g4_plain_balanced.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c396_g4_plain_balanced/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "830a64ec53e9555187828f579da34567060e3bea30c2b84db241cc0be3980864",
+   "compiled_sha256": "4c4dd59dbf555875d33b3249425a3d7c264c1b0e37367f9c2104234d3a79025f"
+  },
+  {
+   "variant": "c396_g4_plain_balanced",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c396_g4_plain_balanced.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c396_g4_plain_balanced/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "bb534ea5cdf5fa1431fbc8204950b6679065dff488ee22eb5a0f18952134acd2",
+   "compiled_sha256": "37e8463f91c3249cc5e9f69be47d0f409e8691ae778de2c75cf0f3861a6016dd"
+  },
+  {
+   "variant": "c396_g3_packed_balanced",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c396_g3_packed_balanced.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c396_g3_packed_balanced/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "5b01cbfc56cf14b41485ece02a5541527a04e48d950dbb2f1bc74685f4175b88",
+   "compiled_sha256": "9c719d3743740f691d923acbbfcafe2833be8c3983deaa33ff98fe156871d763"
+  },
+  {
+   "variant": "c396_g3_packed_balanced",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c396_g3_packed_balanced.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c396_g3_packed_balanced/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "793f25f0c6046d552c8f0737fe5b2435a6879c8e0043489d098ac1a3ae72c5ad",
+   "compiled_sha256": "9884e93bf1ac71e261ef15dd4ca0628d1ea49164140842206f4dfa50fc4474a1"
+  },
+  {
+   "variant": "c396_g4_packed_balanced",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c396_g4_packed_balanced.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c396_g4_packed_balanced/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "ee55745f254321ee4a70d998f5aed576512788ea7e81d9042d5930ef35153bb1",
+   "compiled_sha256": "e4ba8c22c83d7811d005b7b394fa1f2be2384d3fc9b0cfa313a978abd24f76a9"
+  },
+  {
+   "variant": "c396_g4_packed_balanced",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c396_g4_packed_balanced.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c396_g4_packed_balanced/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "5b2c056a920f7e3e040f8a9c098f0713046fc33ea42510b1270073db73690d89",
+   "compiled_sha256": "459e3c9ef7f79ceb51f34fa39058a2d177c99c828c8095f725569e4357a450ca"
+  },
+  {
+   "variant": "c376_g2_packed",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c376_g2_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c376_g2_packed/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "063f6c2514970b71b0537e9634a49f058737fe1b82e60cd4f6cd444baea6a2ca",
+   "compiled_sha256": "929f43a56444d1be56985768c2e7c83d2f79cc12b8e6929e94de2d6809432194"
+  },
+  {
+   "variant": "c376_g2_packed",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c376_g2_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c376_g2_packed/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "e55b1f5e6d852e7a4f38c450159c183c2df60ece047e15914cd545594f6d2021",
+   "compiled_sha256": "e47ebd4297ce81e1ca2762e960a2f38d17341b3ec713bad90b3da062ea055830"
+  },
+  {
+   "variant": "c376_g3_packed",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c376_g3_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c376_g3_packed/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "6ca1738b668d8d73030d541c0f0656da487d4d8068913a8b86983a216473f531",
+   "compiled_sha256": "48c6366af15d9392ddf790150fc0fdacb8033f67fe1defee436a2ff809d4ee68"
+  },
+  {
+   "variant": "c376_g3_packed",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c376_g3_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c376_g3_packed/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "4c13dd533412cf5a5119c200b9da927adf228295564c600e3fe6f694c2c91a31",
+   "compiled_sha256": "8d3227aa2858a4f964cd315e027abe27aad1ca1a3e3b0b622b294598fdc15271"
+  },
+  {
+   "variant": "c376_g4_packed",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c376_g4_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c376_g4_packed/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "e8ea6f2d68ff2cefc27ba4a9e027fed3f0ae9f30c2580306682d1e86b29bcd11",
+   "compiled_sha256": "8192aaff15c2772436e04bcc5b5bf0f6305426a169f087e9c106c9ea65123338"
+  },
+  {
+   "variant": "c376_g4_packed",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c376_g4_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c376_g4_packed/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "5bfe0f2f64b498b57e8206085966fc44cc96c084471dd17618e9ed0813238437",
+   "compiled_sha256": "ecee3d02fb84a823fd938815eca5c794676014760ab9fb75e40a8f4ac2e8e585"
+  },
+  {
+   "variant": "c377_g2_packed",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c377_g2_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c377_g2_packed/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "e1a66d0a645212169042a8375a8f82dd04396a724960714ab3efba75ea40c4a8",
+   "compiled_sha256": "87e983b0b0baa33d1df87cbadf8a609edd9b2b92cd110adb72b2c18456538c14"
+  },
+  {
+   "variant": "c377_g2_packed",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c377_g2_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c377_g2_packed/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "20fd8b3e14e9b5bfd42adea0ead968834ea10d9342452d5d612db53fc35db3b8",
+   "compiled_sha256": "b88c506b841a1174b4fc326230e380b0b4a774cd43abad0cf1634fa87596a902"
+  },
+  {
+   "variant": "c377_g3_packed",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c377_g3_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c377_g3_packed/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "ad6e349e4a33420f8ddec6b55c0417830a5bc50bd7e216a7d85757960fb06c05",
+   "compiled_sha256": "8152a4c98b2d3d287c0ab849b0a27cb42745c97e427001971eadd8f3d6a78925"
+  },
+  {
+   "variant": "c377_g3_packed",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c377_g3_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c377_g3_packed/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "66d9eb24d2c60ebf2863a49025220cb40a998d33d7c3e6134091cc56e73b2831",
+   "compiled_sha256": "c23c0f721b2f3f0f9df7875f6b479c2e19898b2800af306e32267c29b66292d3"
+  },
+  {
+   "variant": "c377_g4_packed",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c377_g4_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c377_g4_packed/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "6aa072dcd0c1506533431e15d09db2a019d8e3ad47ff10858cc9ea7bde54bdf7",
+   "compiled_sha256": "fc11af60baff76cf9d219f2e223eedd9700279cad3694597dd3e4cd642216abc"
+  },
+  {
+   "variant": "c377_g4_packed",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c377_g4_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c377_g4_packed/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "3ab7244c46610ad426e680a64c19e63f042aa105984861cb5d02eb712807c37c",
+   "compiled_sha256": "0f2fcf7061f5a175624a94e442f1f7a790647a9b2a8be7ffc1e6c8cbc30c850b"
+  },
+  {
+   "variant": "c394_g2_packed",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c394_g2_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c394_g2_packed/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "4ec69378bbbba46f0282db3945123be268d05f7eb01ffcb0dc89f7e12a6e0811",
+   "compiled_sha256": "a2a33d9a46120bd13b24256ba642aba7fb408c52233b3d9aa4cc71c87cffe993"
+  },
+  {
+   "variant": "c394_g2_packed",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c394_g2_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c394_g2_packed/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "f0a6f4c8b7ca00be9ba464ca7f7456d9cf564e997a337fdc2da9de3269c543ea",
+   "compiled_sha256": "69c35a2a48ae18312f78cbd28d9bf38dc3a7ff1c454da1be0e7c85d8fa221656"
+  },
+  {
+   "variant": "c394_g3_packed",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c394_g3_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c394_g3_packed/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "5e9d52359d4e7fd7fb4aa24417b27edd120ff6390de4be701ce831d426a3e49f",
+   "compiled_sha256": "20e77606877ddad06c83418f5287d9b2bf3758d0cb384f896ed400364d985bd3"
+  },
+  {
+   "variant": "c394_g3_packed",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c394_g3_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c394_g3_packed/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "29d497872c889df018000f4060391439f14d80403a7b468ac1099a7d5cd66bea",
+   "compiled_sha256": "9215a6dfd450209eb22c4729554c0e06d77804979355aa6955db9162ed480287"
+  },
+  {
+   "variant": "c394_g4_packed",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c394_g4_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c394_g4_packed/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "ff7e861615f6e6e73b3fc7469f9c54b24e38b1ebeaedc541eeecaab81c919437",
+   "compiled_sha256": "83f9b7466d061de5a11996b26041c1cce6ad71e852eee258105cf1d40d596eea"
+  },
+  {
+   "variant": "c394_g4_packed",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c394_g4_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c394_g4_packed/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "f5694fae263f32ab311dc2ee292e62569d573293deaff2c175377135f2a6e2b2",
+   "compiled_sha256": "15898f3432d7ee238e86a81348c00a50e5e7ca6f9b060920454ba34906181c71"
+  },
+  {
+   "variant": "c395_g2_packed",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c395_g2_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c395_g2_packed/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "9436d7c81d3f13318fc1acb144467703ac8af50742e31186d36a2ece506ecfc8",
+   "compiled_sha256": "77553ec707674b450431e9a7f779e7a40cad7650315327d43be2f913891db89c"
+  },
+  {
+   "variant": "c395_g2_packed",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c395_g2_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c395_g2_packed/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "7be1f9e9c8dc53b2d829199d199c1b0c46b21d3c8ca78152d45206607cce5b5f",
+   "compiled_sha256": "294f85ebba26916a3d87b6d4fac7ecd06126b410a8bed2e85357cf0cc22d36df"
+  },
+  {
+   "variant": "c395_g3_packed",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c395_g3_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c395_g3_packed/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "41f259c42361d17748e7c09f44b2a793e2be0033d5d71dd41505b0d1a304e805",
+   "compiled_sha256": "d5e16879a228db1e26ccb1cd8add8485c73d812d2325c1d37bac813b8280e6a0"
+  },
+  {
+   "variant": "c395_g3_packed",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c395_g3_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c395_g3_packed/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "61dc7db1152c77765096910e793cb81eb7501a4ab41d8019602518bf4b0644c3",
+   "compiled_sha256": "e7da7f37576a6a2f7ee5ad488f16a8ff0f3aa6329ee344c5527366f4accc6236"
+  },
+  {
+   "variant": "c395_g4_packed",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c395_g4_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c395_g4_packed/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "dcbe88c8e7e84246381015d5dd81dad14ff74c3bc65aba58ef5c77484d6857e3",
+   "compiled_sha256": "b04c6705e586131f0f691a490e9ce93ffd2f48b824f57ed7c5dd0b7f4d2938c9"
+  },
+  {
+   "variant": "c395_g4_packed",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c395_g4_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c395_g4_packed/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "3cbd400ceb7c3dbb32e4eea8aef833ffb4993ac1d887d4f545943fcc8731456e",
+   "compiled_sha256": "04a2a187a3ad9a28b0bcf8caafe73f8d039850b4f986662bd92fe77a09f169ab"
+  },
+  {
+   "variant": "c397_g2_packed",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c397_g2_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c397_g2_packed/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "5ab87a53be7f9e04ba1d04d08456525cc9f35c7b71e157c8b8c0e822cbe5bde9",
+   "compiled_sha256": "884a81ebd3b8807751dc8d5bd073cba2f68572f574bbeb06711e6c9243f1183b"
+  },
+  {
+   "variant": "c397_g2_packed",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c397_g2_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c397_g2_packed/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "3ad7a2a424169359e9ef58dbd15312d86b542a5614725765bc25074919327f84",
+   "compiled_sha256": "b842a8a680988bf20618bf1fad6760618c945491a8a193c87560848e4ed5b2f7"
+  },
+  {
+   "variant": "c397_g3_packed",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c397_g3_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c397_g3_packed/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "24c3f9d8f03108cb4918823277eb39c6528f162c9820bfa6dbd67b44f9d2c8d4",
+   "compiled_sha256": "eafa91d593f3834897819c31de624a6a3f6136bac08135ac3c62d884e23e4c35"
+  },
+  {
+   "variant": "c397_g3_packed",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c397_g3_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c397_g3_packed/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "6bf1e5476200d4787f2e09dfb5e91f1a4843c0c69490fbccbe7f7580d37e4f9c",
+   "compiled_sha256": "889e2086c1c680a2f0c046b498f95c32fc8735ba8581ba5c972e9ee71ef7eafe"
+  },
+  {
+   "variant": "c397_g4_packed",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c397_g4_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c397_g4_packed/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "565a9ba51df310ff0fd3558f0e581305a139da006ba98a6d528df5ffd06e07e5",
+   "compiled_sha256": "b2a9d12b5cb6b58d7e37fab0ed5f33f930ede86aeae6c292be497d4209adad16"
+  },
+  {
+   "variant": "c397_g4_packed",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c397_g4_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c397_g4_packed/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "8d9281b4543e5138c2dd4042673cb5780f35ba5e25a3c810e35f553a208f45b2",
+   "compiled_sha256": "e49c0a6af3a4a86d164b10e09ce7ad75ddb330e145db8248fae185dfa8696e98"
+  },
+  {
+   "variant": "c436_g2_packed",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c436_g2_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c436_g2_packed/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "f6fe04f16ac977a84ff9ac12eb53ee146ec495cb0f97064456b5de2a9bb360e3",
+   "compiled_sha256": "0fdfd5ade21bb1e91f4069eaab3c940092075490912f1d35272a758c1126379c"
+  },
+  {
+   "variant": "c436_g2_packed",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c436_g2_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c436_g2_packed/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "f2ac135f23f7158e3ab5fd88031ca7c2ae34d53ea14b147c35f4831a5b8f59a2",
+   "compiled_sha256": "61402135a8bb376bc9c566691d65edcc787232af16b71c07c9403e61f92a210a"
+  },
+  {
+   "variant": "c436_g3_packed",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c436_g3_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c436_g3_packed/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "d869e6c0541d1d56a2d42f59fefe889b8af319244dde14e2ea87ebece4adb047",
+   "compiled_sha256": "6d8d4b48b7c6f295bc4e6a25cca14c12d1848528e62961199c8fa1d7dfc3004d"
+  },
+  {
+   "variant": "c436_g3_packed",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c436_g3_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c436_g3_packed/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "1e05570d7effcbb2c538e80cfbcce6489c1bf077507b2d02960bea8df1863e61",
+   "compiled_sha256": "924cb92186bcf89a3be4948bef31680c6bebbca8069d431734d3d92f98f58e8a"
+  },
+  {
+   "variant": "c436_g4_packed",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c436_g4_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c436_g4_packed/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "8b6e061e8032c6ac8fb78ecbfae20ca620bee77b9ea5fe3148464de8925421e3",
+   "compiled_sha256": "537c6f54be84a5e16c1546189e0d5e3b7c2170aa9aa99ba7a949069ff21452c4"
+  },
+  {
+   "variant": "c436_g4_packed",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c436_g4_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c436_g4_packed/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "12e7a19e92f821ec49fdec43722bfb7c5d0ea8f3d28550ff9d4af11b19bc2ab6",
+   "compiled_sha256": "4cecb631949440b1877918ad8a4014599d5df2432cb1ae302af315463a338eb2"
+  },
+  {
+   "variant": "c437_g2_packed",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c437_g2_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c437_g2_packed/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "9f79861365affb3bab56e111902f3daded091c722c0116c23962c459f45da599",
+   "compiled_sha256": "8d06f85841a7b32a33c4cb855eeae7faa1cf298ee95bfceb0aa928313ba117d7"
+  },
+  {
+   "variant": "c437_g2_packed",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c437_g2_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c437_g2_packed/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "a654c003753845c8b6d2c1373fdff49d0471a45b4cf0651c6d68c684227f285f",
+   "compiled_sha256": "f494823fc9d82fac5d9dbd0f4d93a8e3088b65c43e7c81b71173fdc6bcd16269"
+  },
+  {
+   "variant": "c437_g3_packed",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c437_g3_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c437_g3_packed/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "bc9878f45efaa1a540703d1ddcc93de0fb47fe484a665c3669fb17528d25da75",
+   "compiled_sha256": "638e2e4e8536bb7b93315ac112545c3bf594aff46a310dd6b07b8f0090c9b3ef"
+  },
+  {
+   "variant": "c437_g3_packed",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c437_g3_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c437_g3_packed/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "c3d9d55d253bf898120c47bafe038ef20a6d403e00e8ecf90b4227e693ffa84e",
+   "compiled_sha256": "72600c7ced25dd241d7e82d02fa5877944d6a75d129cb0da9b0e6a90fe48d397"
+  },
+  {
+   "variant": "c437_g4_packed",
+   "mode": "Size",
+   "exit_status": 0,
+   "command": "vela models/c437_g4_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Size --output-dir vela_out/c437_g4_packed/Size --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "c6a9f82b29a274d833574088824cbfe5972da43e18abcf536eeb855663808947",
+   "compiled_sha256": "74c2eca34712681b0a36f2f43fd42760a91acd1ed848d9e516c05439c18d451e"
+  },
+  {
+   "variant": "c437_g4_packed",
+   "mode": "Performance",
+   "exit_status": 0,
+   "command": "vela models/c437_g4_packed.tflite --accelerator-config ethos-u55-64 --config himax_vela.ini --system-config My_Sys_Cfg --memory-mode My_Mem_Mode_Parent --optimise Performance --output-dir vela_out/c437_g4_packed/Performance --show-cpu-operations --verbose-schedule --verbose-allocation --verbose-performance",
+   "log_sha256": "c4640daa0cc64af6f8b912e666ec546a6cf8bd16137e6955a0f430940cb5aee2",
+   "compiled_sha256": "585cf06794b1cd97eaaa63ce9dc2d104f56a3dedac2f1a44669b5bd8c71b7c6c"
+  }
+ ],
+ "note": "Vela 5.1.0 output bytes vary between runs of the same input, so log and compiled hashes identify this run only."
+}

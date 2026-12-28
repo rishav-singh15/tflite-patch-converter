@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tflite-patch"
+version = "1.0.0"
+description = "Export-time converter that runs the first layers of a quantized TFLite model in tiles"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["ai-edge-litert>=2.5", "flatbuffers>=25", "numpy>=2"]
+
+[project.scripts]
+tflite-patch = "tflite_patch.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

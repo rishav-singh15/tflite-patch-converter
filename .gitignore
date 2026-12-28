@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+build/
+.DS_Store
+.idea/
+.vscode/
+
+# The ST model, compiled models and the Vela configuration are not distributed here
+*.tflite
+*.ini

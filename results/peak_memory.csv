@@ -1,0 +1,278 @@
+variant,mode,time,allocation,role,format,bytes,kib,address,live
+original,Size,0,tfl.quantize,original tensor 375,NHWC,691200,675.0,0x0-0xa8c00,0-3
+original,Size,0,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0xa8c00-0x151800,0-1
+original,Performance,5,st_yolo_x_1/st_relu6_1/Relu6;st_yolo_x_1/st_bn_1/batchnorm/a,original tensor 376,NHCWB16,921600,900.0,0x0-0xe1000,2-5
+original,Performance,5,st_yolo_x_1/stem_relu6_1/Relu6;st_yolo_x_1/stem_bn_1/batchno,original tensor 377,NHCWB16,921600,900.0,0xe1000-0x1c2000,4-7
+original,Performance,5,WB_single_2064_op2,compiler buffer,Unknown,2064,2.015625,0x1c2000-0x1c2810,3-5
+original,Performance,5,WB_single_368_op3,compiler buffer,Unknown,368,0.359375,0x1c2810-0x1c2980,5-7
+c378_g2_plain,Size,28,tile_r0c0/t375,tile activation,NHCWB16,984064,961.0,0xc4e00-0x1b5200,28-31
+c378_g2_plain,Size,28,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0x0-0xa8c00,0-29
+c378_g2_plain,Size,28,st_yolo_x_1/stack1_dw_relu6_1/Relu6;st_yolo_x_1/stack1_dw_bn,stitched cut,NHCWB16,230400,225.0,0x1b5200-0x1ed600,20-41
+c378_g2_plain,Size,28,row_0,row of tiles being joined,NHCWB16,115200,112.5,0xa8c00-0xc4e00,26-39
+c378_g2_plain,Performance,25,tile_r0c1/t375,tile activation,NHCWB16,968192,945.5,0xa8c00-0x195200,22-25
+c378_g2_plain,Performance,25,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0x0-0xa8c00,0-33
+c378_g2_plain,Performance,25,tile_r0c1/t376,tile activation,NHCWB16,242048,236.375,0x195200-0x1d0380,24-27
+c378_g2_plain,Performance,25,st_yolo_x_1/stack1_dw_relu6_1/Relu6;st_yolo_x_1/stack1_dw_bn,stitched cut,NHCWB16,230400,225.0,0x1d0df0-0x2091f0,20-45
+c378_g2_plain,Performance,25,WB_single_2064_op13,compiler buffer,Unknown,2064,2.015625,0x1d05e0-0x1d0df0,25-27
+c378_g2_plain,Performance,25,WB_single_608_op12,compiler buffer,Unknown,608,0.59375,0x1d0380-0x1d05e0,23-25
+c378_g3_plain,Size,44,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0x0-0xa8c00,0-73
+c378_g3_plain,Size,44,tile_r1c1/t375,tile activation,NHCWB16,473344,462.25,0xf3c00-0x167500,42-45
+c378_g3_plain,Size,44,st_yolo_x_1/stack1_dw_relu6_1/Relu6;st_yolo_x_1/stack1_dw_bn,stitched cut,NHCWB16,230400,225.0,0xa8c00-0xe1000,30-85
+c378_g3_plain,Size,44,row_1,row of tiles being joined,NHCWB16,76800,75.0,0xe1000-0xf3c00,40-55
+c378_g3_plain,Size,44,tile_r1c1/t378,tile activation,NHWC,29584,28.890625,0x167500-0x16e890,44-47
+c378_g3_plain,Size,44,tile_r1c1/t376,tile activation,NHCWB16,11008,10.75,0x16e890-0x171390,44-45
+c378_g3_plain,Size,44,tile_r1c1/t377,tile activation,NHCWB16,8256,8.0625,0x171390-0x1733d0,44-45
+c378_g3_plain,Performance,45,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0x0-0xa8c00,0-85
+c378_g3_plain,Performance,45,tile_r1c1/t375,tile activation,NHCWB16,473344,462.25,0xf3c00-0x167500,42-45
+c378_g3_plain,Performance,45,st_yolo_x_1/stack1_dw_relu6_1/Relu6;st_yolo_x_1/stack1_dw_bn,stitched cut,NHCWB16,230400,225.0,0xa8c00-0xe1000,30-97
+c378_g3_plain,Performance,45,tile_r1c1/t376,tile activation,NHCWB16,118336,115.5625,0x167500-0x184340,44-47
+c378_g3_plain,Performance,45,row_1,row of tiles being joined,NHCWB16,76800,75.0,0xe1000-0xf3c00,40-63
+c378_g3_plain,Performance,45,WB_single_2064_op23,compiler buffer,Unknown,2064,2.015625,0x1845a0-0x184db0,45-47
+c378_g3_plain,Performance,45,WB_single_608_op22,compiler buffer,Unknown,608,0.59375,0x184340-0x1845a0,43-45
+c378_g4_plain,Size,194,st_yolo_x_1/stack1_relu6_1/Relu6;st_yolo_x_1/stack1_bn_1/bat,original tensor 379,NHCWB16,460800,450.0,0x0-0x70800,168-197
+c378_g4_plain,Size,194,st_yolo_x_1/concatenate_1/concat,original tensor 394,NHCWB16,460800,450.0,0xe1000-0x151800,194-199
+c378_g4_plain,Size,194,st_yolo_x_1/add_1_2/Add,original tensor 388,NHCWB16,230400,225.0,0x70800-0xa8c00,184-195
+c378_g4_plain,Size,194,st_yolo_x_1/stack1_block3_2_relu6_1/Relu6;st_yolo_x_1/stack1,original tensor 391,NHCWB16,230400,225.0,0xa8c00-0xe1000,192-195
+c378_g4_plain,Performance,195,st_yolo_x_1/stack1_relu6_1/Relu6;st_yolo_x_1/stack1_bn_1/bat,original tensor 379,NHCWB16,460800,450.0,0x0-0x70800,168-197
+c378_g4_plain,Performance,195,st_yolo_x_1/concatenate_1/concat,original tensor 394,NHCWB16,460800,450.0,0xa8c00-0x119400,194-199
+c378_g4_plain,Performance,195,st_yolo_x_1/add_1_2/Add,original tensor 388,NHCWB16,230400,225.0,0x70800-0xa8c00,184-195
+c378_g4_plain,Performance,195,st_yolo_x_1/stack1_block3_2_relu6_1/Relu6;st_yolo_x_1/stack1,original tensor 391,NHCWB16,230400,225.0,0x119400-0x151800,192-195
+c378_g4_plain,Performance,195,WB_single_656_op98,compiler buffer,Unknown,656,0.640625,0x151800-0x151a90,195-197
+c379_g2_plain,Size,38,tile_r0c0/t375,tile activation,NHCWB16,984064,961.0,0x151800-0x241c00,38-41
+c379_g2_plain,Size,38,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0x70800-0x119400,0-39
+c379_g2_plain,Size,38,st_yolo_x_1/stack1_relu6_1/Relu6;st_yolo_x_1/stack1_bn_1/bat,stitched cut,NHCWB16,460800,450.0,0x0-0x70800,24-79
+c379_g2_plain,Size,38,row_0,row of tiles being joined,NHCWB16,230400,225.0,0x119400-0x151800,36-51
+c379_g2_plain,Performance,39,tile_r0c0/t375,tile activation,NHCWB16,984064,961.0,0x151800-0x241c00,38-41
+c379_g2_plain,Performance,39,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0x70800-0x119400,0-39
+c379_g2_plain,Performance,39,st_yolo_x_1/stack1_relu6_1/Relu6;st_yolo_x_1/stack1_bn_1/bat,stitched cut,NHCWB16,460800,450.0,0x0-0x70800,24-79
+c379_g2_plain,Performance,39,row_0,row of tiles being joined,NHCWB16,230400,225.0,0x119400-0x151800,36-51
+c379_g2_plain,Performance,39,WB_single_608_op20,compiler buffer,Unknown,608,0.59375,0x241c00-0x241e60,39-41
+c379_g3_plain,Size,52,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0x70800-0x119400,0-89
+c379_g3_plain,Size,52,tile_r1c1/t375,tile activation,NHCWB16,473344,462.25,0x13ec00-0x1b2500,50-53
+c379_g3_plain,Size,52,st_yolo_x_1/stack1_relu6_1/Relu6;st_yolo_x_1/stack1_bn_1/bat,stitched cut,NHCWB16,460800,450.0,0x0-0x70800,36-129
+c379_g3_plain,Size,52,row_1,row of tiles being joined,NHCWB16,153600,150.0,0x119400-0x13ec00,48-67
+c379_g3_plain,Size,52,tile_r1c1/t378,tile activation,NHCWB16,29584,28.890625,0x1b2500-0x1b9890,52-55
+c379_g3_plain,Size,52,tile_r1c1/t376,tile activation,NHCWB16,11008,10.75,0x1b9890-0x1bc390,52-53
+c379_g3_plain,Size,52,tile_r1c1/t377,tile activation,NHCWB16,8256,8.0625,0x1bc390-0x1be3d0,52-53
+c379_g3_plain,Performance,53,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0x70800-0x119400,0-101
+c379_g3_plain,Performance,53,tile_r1c1/t375,tile activation,NHCWB16,473344,462.25,0x13ec00-0x1b2500,50-53
+c379_g3_plain,Performance,53,st_yolo_x_1/stack1_relu6_1/Relu6;st_yolo_x_1/stack1_bn_1/bat,stitched cut,NHCWB16,460800,450.0,0x0-0x70800,36-141
+c379_g3_plain,Performance,53,row_1,row of tiles being joined,NHCWB16,153600,150.0,0x119400-0x13ec00,48-75
+c379_g3_plain,Performance,53,tile_r1c1/t376,tile activation,NHCWB16,118336,115.5625,0x1b2500-0x1cf340,52-55
+c379_g3_plain,Performance,53,WB_single_2064_op27,compiler buffer,Unknown,2064,2.015625,0x1cf5a0-0x1cfdb0,53-55
+c379_g3_plain,Performance,53,WB_single_608_op26,compiler buffer,Unknown,608,0.59375,0x1cf340-0x1cf5a0,51-53
+c379_g4_plain,Size,64,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0x0-0xa8c00,0-155
+c379_g4_plain,Size,64,st_yolo_x_1/stack1_relu6_1/Relu6;st_yolo_x_1/stack1_bn_1/bat,stitched cut,NHCWB16,460800,450.0,0xa8c00-0x119400,48-195
+c379_g4_plain,Size,64,tile_r2c2/t375,tile activation,NHCWB16,278784,272.25,0x135600-0x179700,62-65
+c379_g4_plain,Size,64,row_2,row of tiles being joined,NHCWB16,115200,112.5,0x119400-0x135600,60-87
+c379_g4_plain,Size,64,tile_r2c2/t378,tile activation,NHCWB16,17424,17.015625,0x179700-0x17db10,64-67
+c379_g4_plain,Size,64,tile_r2c2/t376,tile activation,NHCWB16,8448,8.25,0x17db10-0x17fc10,64-65
+c379_g4_plain,Size,64,tile_r2c2/t377,tile activation,NHCWB16,6336,6.1875,0x17fc10-0x1814d0,64-65
+c379_g4_plain,Performance,65,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0x0-0xa8c00,0-187
+c379_g4_plain,Performance,65,st_yolo_x_1/stack1_relu6_1/Relu6;st_yolo_x_1/stack1_bn_1/bat,stitched cut,NHCWB16,460800,450.0,0xa8c00-0x119400,48-227
+c379_g4_plain,Performance,65,tile_r2c2/t375,tile activation,NHCWB16,278784,272.25,0x135600-0x179700,62-65
+c379_g4_plain,Performance,65,row_2,row of tiles being joined,NHCWB16,115200,112.5,0x119400-0x135600,60-99
+c379_g4_plain,Performance,65,tile_r2c2/t376,tile activation,NHCWB16,69696,68.0625,0x179700-0x18a740,64-67
+c379_g4_plain,Performance,65,WB_single_2064_op33,compiler buffer,Unknown,2064,2.015625,0x18a9a0-0x18b1b0,65-67
+c379_g4_plain,Performance,65,WB_single_608_op32,compiler buffer,Unknown,608,0.59375,0x18a740-0x18a9a0,63-65
+c396_g2_plain,Size,84,tile_r0c1/t375,tile activation,NHCWB16,1081344,1056.0,0xc4e00-0x1cce00,82-85
+c396_g2_plain,Size,84,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0x0-0xa8c00,0-123
+c396_g2_plain,Size,84,st_yolo_x_1/stack2_dw_relu6_1/Relu6;st_yolo_x_1/stack2_dw_bn,stitched cut,NHCWB16,115200,112.5,0xa8c00-0xc4e00,80-169
+c396_g2_plain,Size,84,tile_r0c1/t378,tile activation,NHCWB16,67584,66.0,0x1cce00-0x1dd600,84-87
+c396_g2_plain,Size,84,tile_r0c1/t376,tile activation,NHCWB16,16384,16.0,0x1dd600-0x1e1600,84-85
+c396_g2_plain,Size,84,tile_r0c1/t377,tile activation,NHCWB16,12288,12.0,0x1e1600-0x1e4600,84-85
+c396_g2_plain,Performance,93,tile_r0c1/t375,tile activation,NHCWB16,1081344,1056.0,0xa8c00-0x1b0c00,90-93
+c396_g2_plain,Performance,93,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0x0-0xa8c00,0-135
+c396_g2_plain,Performance,93,tile_r0c1/t376,tile activation,NHCWB16,270336,264.0,0x1b0c00-0x1f2c00,92-95
+c396_g2_plain,Performance,93,st_yolo_x_1/stack2_dw_relu6_1/Relu6;st_yolo_x_1/stack2_dw_bn,stitched cut,NHCWB16,115200,112.5,0x1f3670-0x20f870,88-181
+c396_g2_plain,Performance,93,WB_single_2064_op47,compiler buffer,Unknown,2064,2.015625,0x1f2e60-0x1f3670,93-95
+c396_g2_plain,Performance,93,WB_single_608_op46,compiler buffer,Unknown,608,0.59375,0x1f2c00-0x1f2e60,91-93
+c396_g3_plain,Size,180,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0x0-0xa8c00,0-345
+c396_g3_plain,Size,180,tile_r1c1/t375,tile activation,NHCWB16,640000,625.0,0xb2200-0x14e600,178-181
+c396_g3_plain,Size,180,st_yolo_x_1/stack2_dw_relu6_1/Relu6;st_yolo_x_1/stack2_dw_bn,stitched cut,NHCWB16,115200,112.5,0x15d9c0-0x179bc0,132-391
+c396_g3_plain,Size,180,tile_r1c1/t378,tile activation,NHCWB16,40000,39.0625,0x14e600-0x158240,180-183
+c396_g3_plain,Size,180,row_1,row of tiles being joined,NHCWB16,38400,37.5,0xa8c00-0xb2200,176-259
+c396_g3_plain,Size,180,tile_r1c1/t376,tile activation,NHCWB16,12800,12.5,0x158240-0x15b440,180-181
+c396_g3_plain,Size,180,tile_r1c1/t377,tile activation,NHCWB16,9600,9.375,0x15b440-0x15d9c0,180-181
+c396_g3_plain,Performance,181,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0x0-0xa8c00,0-357
+c396_g3_plain,Performance,181,tile_r1c1/t375,tile activation,NHCWB16,640000,625.0,0xce400-0x16a800,178-181
+c396_g3_plain,Performance,181,tile_r1c1/t376,tile activation,NHCWB16,160000,156.25,0x16a800-0x191900,180-183
+c396_g3_plain,Performance,181,st_yolo_x_1/stack2_dw_relu6_1/Relu6;st_yolo_x_1/stack2_dw_bn,stitched cut,NHCWB16,115200,112.5,0xa8c00-0xc4e00,132-403
+c396_g3_plain,Performance,181,row_1,row of tiles being joined,NHCWB16,38400,37.5,0xc4e00-0xce400,176-267
+c396_g3_plain,Performance,181,WB_single_2064_op91,compiler buffer,Unknown,2064,2.015625,0x191b60-0x192370,181-183
+c396_g3_plain,Performance,181,WB_single_608_op90,compiler buffer,Unknown,608,0.59375,0x191900-0x191b60,179-181
+c396_g4_plain,Size,224,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0x0-0xa8c00,0-635
+c396_g4_plain,Size,224,tile_r2c2/t375,tile activation,NHCWB16,409600,400.0,0xcbe80-0x12fe80,222-225
+c396_g4_plain,Size,224,st_yolo_x_1/stack2_dw_relu6_1/Relu6;st_yolo_x_1/stack2_dw_bn,stitched cut,NHCWB16,115200,112.5,0xa8c00-0xc4e00,176-681
+c396_g4_plain,Size,224,row_2,row of tiles being joined,NHCWB16,28800,28.125,0xc4e00-0xcbe80,220-343
+c396_g4_plain,Size,224,tile_r2c2/t378,tile activation,NHCWB16,25600,25.0,0x12fe80-0x136280,224-227
+c396_g4_plain,Size,224,tile_r2c2/t376,tile activation,NHCWB16,10240,10.0,0x136280-0x138a80,224-225
+c396_g4_plain,Size,224,tile_r2c2/t377,tile activation,NHCWB16,7680,7.5,0x138a80-0x13a880,224-225
+c396_g4_plain,Performance,225,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0x0-0xa8c00,0-667
+c396_g4_plain,Performance,225,tile_r2c2/t375,tile activation,NHCWB16,409600,400.0,0xcbe80-0x12fe80,222-225
+c396_g4_plain,Performance,225,st_yolo_x_1/stack2_dw_relu6_1/Relu6;st_yolo_x_1/stack2_dw_bn,stitched cut,NHCWB16,115200,112.5,0xa8c00-0xc4e00,176-713
+c396_g4_plain,Performance,225,tile_r2c2/t376,tile activation,NHCWB16,102400,100.0,0x12fe80-0x148e80,224-227
+c396_g4_plain,Performance,225,row_2,row of tiles being joined,NHCWB16,28800,28.125,0xc4e00-0xcbe80,220-355
+c396_g4_plain,Performance,225,WB_single_2064_op113,compiler buffer,Unknown,2064,2.015625,0x1490e0-0x1498f0,225-227
+c396_g4_plain,Performance,225,WB_single_608_op112,compiler buffer,Unknown,608,0.59375,0x148e80-0x1490e0,223-225
+c378_g2_packed,Size,68,st_yolo_x_1/stack1_relu6_1/Relu6;st_yolo_x_1/stack1_bn_1/bat,original tensor 379,NHCWB16,460800,450.0,0x0-0x70800,42-71
+c378_g2_packed,Size,68,st_yolo_x_1/concatenate_1/concat,original tensor 394,NHCWB16,460800,450.0,0xe1000-0x151800,68-73
+c378_g2_packed,Size,68,st_yolo_x_1/add_1_2/Add,original tensor 388,NHCWB16,230400,225.0,0x70800-0xa8c00,58-69
+c378_g2_packed,Size,68,st_yolo_x_1/stack1_block3_2_relu6_1/Relu6;st_yolo_x_1/stack1,original tensor 391,NHCWB16,230400,225.0,0xa8c00-0xe1000,66-69
+c378_g2_packed,Performance,27,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0x0-0xa8c00,0-33
+c378_g2_packed,Performance,27,tile_r0c1/t376,tile activation,NHCWB16,246016,240.25,0xa8c00-0xe4d00,24-27
+c378_g2_packed,Performance,27,tile_r0c1/t377,tile activation,NHCWB16,246016,240.25,0xe4d00-0x120e00,26-29
+c378_g2_packed,Performance,27,st_yolo_x_1/stack1_dw_relu6_1/Relu6;st_yolo_x_1/stack1_dw_bn,stitched cut,NHCWB16,230400,225.0,0x121780-0x159b80,20-45
+c378_g2_packed,Performance,27,WB_single_2064_op13,compiler buffer,Unknown,2064,2.015625,0x120e00-0x121610,25-27
+c378_g2_packed,Performance,27,WB_single_368_op14,compiler buffer,Unknown,368,0.359375,0x121610-0x121780,27-29
+c378_g3_packed,Size,122,st_yolo_x_1/stack1_relu6_1/Relu6;st_yolo_x_1/stack1_bn_1/bat,original tensor 379,NHCWB16,460800,450.0,0x0-0x70800,96-125
+c378_g3_packed,Size,122,st_yolo_x_1/concatenate_1/concat,original tensor 394,NHCWB16,460800,450.0,0xe1000-0x151800,122-127
+c378_g3_packed,Size,122,st_yolo_x_1/add_1_2/Add,original tensor 388,NHCWB16,230400,225.0,0x70800-0xa8c00,112-123
+c378_g3_packed,Size,122,st_yolo_x_1/stack1_block3_2_relu6_1/Relu6;st_yolo_x_1/stack1,original tensor 391,NHCWB16,230400,225.0,0xa8c00-0xe1000,120-123
+c378_g3_packed,Performance,123,st_yolo_x_1/stack1_relu6_1/Relu6;st_yolo_x_1/stack1_bn_1/bat,original tensor 379,NHCWB16,460800,450.0,0x0-0x70800,96-125
+c378_g3_packed,Performance,123,st_yolo_x_1/concatenate_1/concat,original tensor 394,NHCWB16,460800,450.0,0xa8c00-0x119400,122-127
+c378_g3_packed,Performance,123,st_yolo_x_1/add_1_2/Add,original tensor 388,NHCWB16,230400,225.0,0x70800-0xa8c00,112-123
+c378_g3_packed,Performance,123,st_yolo_x_1/stack1_block3_2_relu6_1/Relu6;st_yolo_x_1/stack1,original tensor 391,NHCWB16,230400,225.0,0x119400-0x151800,120-123
+c378_g3_packed,Performance,123,WB_single_656_op62,compiler buffer,Unknown,656,0.640625,0x151800-0x151a90,123-125
+c378_g4_packed,Size,194,st_yolo_x_1/stack1_relu6_1/Relu6;st_yolo_x_1/stack1_bn_1/bat,original tensor 379,NHCWB16,460800,450.0,0x0-0x70800,168-197
+c378_g4_packed,Size,194,st_yolo_x_1/concatenate_1/concat,original tensor 394,NHCWB16,460800,450.0,0xe1000-0x151800,194-199
+c378_g4_packed,Size,194,st_yolo_x_1/add_1_2/Add,original tensor 388,NHCWB16,230400,225.0,0x70800-0xa8c00,184-195
+c378_g4_packed,Size,194,st_yolo_x_1/stack1_block3_2_relu6_1/Relu6;st_yolo_x_1/stack1,original tensor 391,NHCWB16,230400,225.0,0xa8c00-0xe1000,192-195
+c378_g4_packed,Performance,195,st_yolo_x_1/stack1_relu6_1/Relu6;st_yolo_x_1/stack1_bn_1/bat,original tensor 379,NHCWB16,460800,450.0,0x0-0x70800,168-197
+c378_g4_packed,Performance,195,st_yolo_x_1/concatenate_1/concat,original tensor 394,NHCWB16,460800,450.0,0xa8c00-0x119400,194-199
+c378_g4_packed,Performance,195,st_yolo_x_1/add_1_2/Add,original tensor 388,NHCWB16,230400,225.0,0x70800-0xa8c00,184-195
+c378_g4_packed,Performance,195,st_yolo_x_1/stack1_block3_2_relu6_1/Relu6;st_yolo_x_1/stack1,original tensor 391,NHCWB16,230400,225.0,0x119400-0x151800,192-195
+c378_g4_packed,Performance,195,WB_single_656_op98,compiler buffer,Unknown,656,0.640625,0x151800-0x151a90,195-197
+c379_g2_packed,Size,34,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0x38400-0xe1000,0-35
+c379_g2_packed,Size,34,st_yolo_x_1/stack1_relu6_1/Relu6;st_yolo_x_1/stack1_bn_1/bat,stitched cut,NHCWB16,460800,450.0,0x10e0c0-0x17e8c0,24-75
+c379_g2_packed,Size,34,row_0,row of tiles being joined,NHCWB16,230400,225.0,0x0-0x38400,32-47
+c379_g2_packed,Size,34,tile_r0c0/t375_packed,tile activation,NHWC,184512,180.1875,0xe1000-0x10e0c0,34-37
+c379_g2_packed,Performance,31,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0x70800-0x119400,0-39
+c379_g2_packed,Performance,31,st_yolo_x_1/stack1_relu6_1/Relu6;st_yolo_x_1/stack1_bn_1/bat,stitched cut,NHCWB16,460800,450.0,0x0-0x70800,24-79
+c379_g2_packed,Performance,31,tile_r0c1/t376,tile activation,NHCWB16,246016,240.25,0x119400-0x155500,28-31
+c379_g2_packed,Performance,31,tile_r0c1/t377,tile activation,NHCWB16,246016,240.25,0x155500-0x191600,30-33
+c379_g2_packed,Performance,31,WB_single_2064_op15,compiler buffer,Unknown,2064,2.015625,0x191600-0x191e10,29-31
+c379_g2_packed,Performance,31,WB_single_368_op16,compiler buffer,Unknown,368,0.359375,0x191e10-0x191f80,31-33
+c379_g3_packed,Size,52,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0x70800-0x119400,0-89
+c379_g3_packed,Size,52,st_yolo_x_1/stack1_relu6_1/Relu6;st_yolo_x_1/stack1_bn_1/bat,stitched cut,NHCWB16,460800,450.0,0x0-0x70800,36-129
+c379_g3_packed,Size,52,row_1,row of tiles being joined,NHCWB16,153600,150.0,0x119400-0x13ec00,48-67
+c379_g3_packed,Size,52,tile_r1c1/t375_packed,tile activation,NHWC,90816,88.6875,0x13ec00-0x154ec0,50-53
+c379_g3_packed,Size,52,tile_r1c1/t378,tile activation,NHCWB16,30272,29.5625,0x154ec0-0x15c500,52-55
+c379_g3_packed,Size,52,tile_r1c1/t376,tile activation,NHCWB16,11264,11.0,0x15c500-0x15f100,52-53
+c379_g3_packed,Size,52,tile_r1c1/t377,tile activation,NHCWB16,8448,8.25,0x15f100-0x161200,52-53
+c379_g3_packed,Performance,55,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0x70800-0x119400,0-101
+c379_g3_packed,Performance,55,st_yolo_x_1/stack1_relu6_1/Relu6;st_yolo_x_1/stack1_bn_1/bat,stitched cut,NHCWB16,460800,450.0,0x0-0x70800,36-141
+c379_g3_packed,Performance,55,row_1,row of tiles being joined,NHCWB16,153600,150.0,0x119400-0x13ec00,48-75
+c379_g3_packed,Performance,55,tile_r1c1/t376,tile activation,NHCWB16,121088,118.25,0x13ec00-0x15c500,52-55
+c379_g3_packed,Performance,55,tile_r1c1/t377,tile activation,NHCWB16,121088,118.25,0x15c500-0x179e00,54-57
+c379_g3_packed,Performance,55,WB_single_2064_op27,compiler buffer,Unknown,2064,2.015625,0x179e00-0x17a610,53-55
+c379_g3_packed,Performance,55,WB_single_368_op28,compiler buffer,Unknown,368,0.359375,0x17a610-0x17a780,55-57
+c379_g4_packed,Size,192,st_yolo_x_1/stack1_relu6_1/Relu6;st_yolo_x_1/stack1_bn_1/bat,stitched cut,NHCWB16,460800,450.0,0x0-0x70800,48-195
+c379_g4_packed,Size,192,st_yolo_x_1/concatenate_1/concat,original tensor 394,NHCWB16,460800,450.0,0xe1000-0x151800,192-197
+c379_g4_packed,Size,192,st_yolo_x_1/add_1_2/Add,original tensor 388,NHCWB16,230400,225.0,0x70800-0xa8c00,182-193
+c379_g4_packed,Size,192,st_yolo_x_1/stack1_block3_2_relu6_1/Relu6;st_yolo_x_1/stack1,original tensor 391,NHCWB16,230400,225.0,0xa8c00-0xe1000,190-193
+c379_g4_packed,Performance,67,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0x0-0xa8c00,0-187
+c379_g4_packed,Performance,67,st_yolo_x_1/stack1_relu6_1/Relu6;st_yolo_x_1/stack1_bn_1/bat,stitched cut,NHCWB16,460800,450.0,0xa8c00-0x119400,48-227
+c379_g4_packed,Performance,67,row_2,row of tiles being joined,NHCWB16,115200,112.5,0x119400-0x135600,60-99
+c379_g4_packed,Performance,67,tile_r2c2/t376,tile activation,NHCWB16,71808,70.125,0x135600-0x146e80,64-67
+c379_g4_packed,Performance,67,tile_r2c2/t377,tile activation,NHCWB16,71808,70.125,0x146e80-0x158700,66-69
+c379_g4_packed,Performance,67,WB_single_2064_op33,compiler buffer,Unknown,2064,2.015625,0x158700-0x158f10,65-67
+c379_g4_packed,Performance,67,WB_single_368_op34,compiler buffer,Unknown,368,0.359375,0x158f10-0x159080,67-69
+c396_g2_packed,Size,114,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0x0-0xa8c00,0-125
+c396_g2_packed,Size,114,tile_r0c1/t379,tile activation,NHCWB16,135168,132.0,0xa8c00-0xc9c00,88-117
+c396_g2_packed,Size,114,tile_r0c1/t394,tile activation,NHCWB16,135168,132.0,0xda400-0xfb400,114-119
+c396_g2_packed,Size,114,st_yolo_x_1/stack2_dw_relu6_1/Relu6;st_yolo_x_1/stack2_dw_bn,stitched cut,NHCWB16,115200,112.5,0x10bc00-0x127e00,82-171
+c396_g2_packed,Size,114,tile_r0c1/t387,tile activation,NHCWB16,67584,66.0,0xc9c00-0xda400,104-115
+c396_g2_packed,Size,114,tile_r0c1/t391,tile activation,NHCWB16,67584,66.0,0xfb400-0x10bc00,112-115
+c396_g2_packed,Performance,95,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0x0-0xa8c00,0-135
+c396_g2_packed,Performance,95,tile_r0c1/t376,tile activation,NHCWB16,270336,264.0,0xa8c00-0xeac00,92-95
+c396_g2_packed,Performance,95,tile_r0c1/t377,tile activation,NHCWB16,270336,264.0,0xeac00-0x12cc00,94-97
+c396_g2_packed,Performance,95,st_yolo_x_1/stack2_dw_relu6_1/Relu6;st_yolo_x_1/stack2_dw_bn,stitched cut,NHCWB16,115200,112.5,0x12d580-0x149780,88-181
+c396_g2_packed,Performance,95,WB_single_2064_op47,compiler buffer,Unknown,2064,2.015625,0x12cc00-0x12d410,93-95
+c396_g2_packed,Performance,95,WB_single_368_op48,compiler buffer,Unknown,368,0.359375,0x12d410-0x12d580,95-97
+c396_g3_packed,Size,206,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0x60180-0x108d80,0-343
+c396_g3_packed,Size,206,st_yolo_x_1/stack2_dw_relu6_1/Relu6;st_yolo_x_1/stack2_dw_bn,stitched cut,NHCWB16,115200,112.5,0x43f80-0x60180,132-389
+c396_g3_packed,Size,206,tile_r1c1/t379,tile activation,NHCWB16,80000,78.125,0x13880-0x27100,180-209
+c396_g3_packed,Size,206,tile_r1c1/t394,tile activation,NHCWB16,80000,78.125,0x30700-0x43f80,206-211
+c396_g3_packed,Size,206,tile_r1c1/t387,tile activation,NHCWB16,40000,39.0625,0x0-0x9c40,196-207
+c396_g3_packed,Size,206,tile_r1c1/t391,tile activation,NHCWB16,40000,39.0625,0x9c40-0x13880,204-207
+c396_g3_packed,Size,206,row_1,row of tiles being joined,NHCWB16,38400,37.5,0x27100-0x30700,174-257
+c396_g3_packed,Performance,183,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0x0-0xa8c00,0-357
+c396_g3_packed,Performance,183,tile_r1c1/t376,tile activation,NHCWB16,160000,156.25,0xce400-0xf5500,180-183
+c396_g3_packed,Performance,183,tile_r1c1/t377,tile activation,NHCWB16,160000,156.25,0xf5500-0x11c600,182-185
+c396_g3_packed,Performance,183,st_yolo_x_1/stack2_dw_relu6_1/Relu6;st_yolo_x_1/stack2_dw_bn,stitched cut,NHCWB16,115200,112.5,0xa8c00-0xc4e00,132-403
+c396_g3_packed,Performance,183,row_1,row of tiles being joined,NHCWB16,38400,37.5,0xc4e00-0xce400,176-267
+c396_g3_packed,Performance,183,WB_single_2064_op91,compiler buffer,Unknown,2064,2.015625,0x11c600-0x11ce10,181-183
+c396_g3_packed,Performance,183,WB_single_368_op92,compiler buffer,Unknown,368,0.359375,0x11ce10-0x11cf80,183-185
+c396_g4_packed,Size,252,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0x0-0xa8c00,0-635
+c396_g4_packed,Size,252,st_yolo_x_1/stack2_dw_relu6_1/Relu6;st_yolo_x_1/stack2_dw_bn,stitched cut,NHCWB16,115200,112.5,0xd5670-0xf1870,176-681
+c396_g4_packed,Size,252,tile_r2c2/t379,tile activation,NHCWB16,51200,50.0,0xb5400-0xc1c00,226-255
+c396_g4_packed,Size,252,tile_r2c2/t394,tile activation,NHCWB16,51200,50.0,0xc1c00-0xce400,252-257
+c396_g4_packed,Size,252,row_2,row of tiles being joined,NHCWB16,28800,28.125,0xce5f0-0xd5670,220-343
+c396_g4_packed,Size,252,tile_r2c2/t391,tile activation,NHCWB16,25600,25.0,0xa8c00-0xaf000,250-253
+c396_g4_packed,Size,252,tile_r2c2/t387,tile activation,NHCWB16,25600,25.0,0xaf000-0xb5400,242-253
+c396_g4_packed,Size,252,(unused gap),alignment gap,,496,0.484375,,
+c396_g4_packed,Performance,227,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0x0-0xa8c00,0-667
+c396_g4_packed,Performance,227,st_yolo_x_1/stack2_dw_relu6_1/Relu6;st_yolo_x_1/stack2_dw_bn,stitched cut,NHCWB16,115200,112.5,0xa8c00-0xc4e00,176-713
+c396_g4_packed,Performance,227,tile_r2c2/t376,tile activation,NHCWB16,102400,100.0,0xcbe80-0xe4e80,224-227
+c396_g4_packed,Performance,227,tile_r2c2/t377,tile activation,NHCWB16,102400,100.0,0xe4e80-0xfde80,226-229
+c396_g4_packed,Performance,227,row_2,row of tiles being joined,NHCWB16,28800,28.125,0xc4e00-0xcbe80,220-355
+c396_g4_packed,Performance,227,WB_single_2064_op113,compiler buffer,Unknown,2064,2.015625,0xfde80-0xfe690,225-227
+c396_g4_packed,Performance,227,WB_single_368_op114,compiler buffer,Unknown,368,0.359375,0xfe690-0xfe800,227-229
+c396_g3_plain_balanced,Size,176,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0x0-0xa8c00,0-341
+c396_g3_plain_balanced,Size,176,tile_r1c1/t375,tile activation,NHCWB16,589824,576.0,0xb1a80-0x141a80,174-177
+c396_g3_plain_balanced,Size,176,st_yolo_x_1/stack2_dw_relu6_1/Relu6;st_yolo_x_1/stack2_dw_bn,stitched cut,NHCWB16,115200,112.5,0x14fe80-0x16c080,132-387
+c396_g3_plain_balanced,Size,176,tile_r1c1/t378,tile activation,NHCWB16,36864,36.0,0x141a80-0x14aa80,176-179
+c396_g3_plain_balanced,Size,176,row_1,row of tiles being joined,NHCWB16,36480,35.625,0xa8c00-0xb1a80,172-255
+c396_g3_plain_balanced,Size,176,tile_r1c1/t376,tile activation,NHCWB16,12288,12.0,0x14aa80-0x14da80,176-177
+c396_g3_plain_balanced,Size,176,tile_r1c1/t377,tile activation,NHCWB16,9216,9.0,0x14da80-0x14fe80,176-177
+c396_g3_plain_balanced,Performance,181,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0x0-0xa8c00,0-357
+c396_g3_plain_balanced,Performance,181,tile_r1c1/t375,tile activation,NHCWB16,589824,576.0,0xcdc80-0x15dc80,178-181
+c396_g3_plain_balanced,Performance,181,tile_r1c1/t376,tile activation,NHCWB16,147456,144.0,0x15dc80-0x181c80,180-183
+c396_g3_plain_balanced,Performance,181,st_yolo_x_1/stack2_dw_relu6_1/Relu6;st_yolo_x_1/stack2_dw_bn,stitched cut,NHCWB16,115200,112.5,0xa8c00-0xc4e00,132-403
+c396_g3_plain_balanced,Performance,181,row_1,row of tiles being joined,NHCWB16,36480,35.625,0xc4e00-0xcdc80,176-267
+c396_g3_plain_balanced,Performance,181,WB_single_2064_op91,compiler buffer,Unknown,2064,2.015625,0x181ee0-0x1826f0,181-183
+c396_g3_plain_balanced,Performance,181,WB_single_608_op90,compiler buffer,Unknown,608,0.59375,0x181c80-0x181ee0,179-181
+c396_g4_plain_balanced,Size,556,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0x0-0xa8c00,0-635
+c396_g4_plain_balanced,Size,556,tile_r0c2/t375,tile activation,NHCWB16,369664,361.0,0xcc600-0x126a00,554-557
+c396_g4_plain_balanced,Size,556,st_yolo_x_1/stack2_dw_relu6_1/Relu6;st_yolo_x_1/stack2_dw_bn,stitched cut,NHCWB16,115200,112.5,0xa8c00-0xc4e00,176-681
+c396_g4_plain_balanced,Size,556,row_0,row of tiles being joined,NHCWB16,30720,30.0,0xc4e00-0xcc600,552-679
+c396_g4_plain_balanced,Size,556,tile_r0c2/t378,tile activation,NHCWB16,23104,22.5625,0x126a00-0x12c440,556-559
+c396_g4_plain_balanced,Size,556,tile_r0c2/t376,tile activation,NHCWB16,9728,9.5,0x12c440-0x12ea40,556-557
+c396_g4_plain_balanced,Size,556,tile_r0c2/t377,tile activation,NHCWB16,7296,7.125,0x12ea40-0x1306c0,556-557
+c396_g4_plain_balanced,Performance,581,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0x0-0xa8c00,0-667
+c396_g4_plain_balanced,Performance,581,tile_r0c2/t375,tile activation,NHCWB16,369664,361.0,0xcc600-0x126a00,578-581
+c396_g4_plain_balanced,Performance,581,st_yolo_x_1/stack2_dw_relu6_1/Relu6;st_yolo_x_1/stack2_dw_bn,stitched cut,NHCWB16,115200,112.5,0xa8c00-0xc4e00,176-713
+c396_g4_plain_balanced,Performance,581,tile_r0c2/t376,tile activation,NHCWB16,92416,90.25,0x126a00-0x13d300,580-583
+c396_g4_plain_balanced,Performance,581,row_0,row of tiles being joined,NHCWB16,30720,30.0,0xc4e00-0xcc600,576-711
+c396_g4_plain_balanced,Performance,581,WB_single_2064_op291,compiler buffer,Unknown,2064,2.015625,0x13d560-0x13dd70,581-583
+c396_g4_plain_balanced,Performance,581,WB_single_608_op290,compiler buffer,Unknown,608,0.59375,0x13d300-0x13d560,579-581
+c396_g3_packed_balanced,Size,206,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0x0-0xa8c00,0-341
+c396_g3_packed_balanced,Size,206,st_yolo_x_1/stack2_dw_relu6_1/Relu6;st_yolo_x_1/stack2_dw_bn,stitched cut,NHCWB16,115200,112.5,0xe7a80-0x103c80,132-387
+c396_g3_packed_balanced,Size,206,tile_r1c1/t379,tile activation,NHCWB16,73728,72.0,0xa8c00-0xbac00,180-209
+c396_g3_packed_balanced,Size,206,tile_r1c1/t394,tile activation,NHCWB16,73728,72.0,0xd5a80-0xe7a80,206-211
+c396_g3_packed_balanced,Size,206,tile_r1c1/t387,tile activation,NHCWB16,36864,36.0,0xc3a80-0xcca80,196-207
+c396_g3_packed_balanced,Size,206,tile_r1c1/t391,tile activation,NHCWB16,36864,36.0,0xcca80-0xd5a80,204-207
+c396_g3_packed_balanced,Size,206,row_1,row of tiles being joined,NHCWB16,36480,35.625,0xbac00-0xc3a80,174-257
+c396_g3_packed_balanced,Performance,183,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0x0-0xa8c00,0-357
+c396_g3_packed_balanced,Performance,183,tile_r1c1/t376,tile activation,NHCWB16,147456,144.0,0xcdc80-0xf1c80,180-183
+c396_g3_packed_balanced,Performance,183,tile_r1c1/t377,tile activation,NHCWB16,147456,144.0,0xf1c80-0x115c80,182-185
+c396_g3_packed_balanced,Performance,183,st_yolo_x_1/stack2_dw_relu6_1/Relu6;st_yolo_x_1/stack2_dw_bn,stitched cut,NHCWB16,115200,112.5,0xa8c00-0xc4e00,132-403
+c396_g3_packed_balanced,Performance,183,row_1,row of tiles being joined,NHCWB16,36480,35.625,0xc4e00-0xcdc80,176-267
+c396_g3_packed_balanced,Performance,183,WB_single_2064_op91,compiler buffer,Unknown,2064,2.015625,0x115c80-0x116490,181-183
+c396_g3_packed_balanced,Performance,183,WB_single_368_op92,compiler buffer,Unknown,368,0.359375,0x116490-0x116600,183-185
+c396_g4_packed_balanced,Size,578,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0x1f0-0xa8df0,0-629
+c396_g4_packed_balanced,Size,578,st_yolo_x_1/stack2_dw_relu6_1/Relu6;st_yolo_x_1/stack2_dw_bn,stitched cut,NHCWB16,115200,112.5,0xd2370-0xee570,176-675
+c396_g4_packed_balanced,Size,578,tile_r0c2/t394,tile activation,NHCWB16,46208,45.125,0xb4270-0xbf6f0,578-583
+c396_g4_packed_balanced,Size,578,tile_r0c2/t379,tile activation,NHCWB16,46208,45.125,0xbf6f0-0xcab70,552-581
+c396_g4_packed_balanced,Size,578,row_0,row of tiles being joined,NHCWB16,30720,30.0,0xcab70-0xd2370,546-673
+c396_g4_packed_balanced,Size,578,tile_r0c2/t387,tile activation,NHCWB16,23104,22.5625,0xa8df0-0xae830,568-579
+c396_g4_packed_balanced,Size,578,tile_r0c2/t391,tile activation,NHCWB16,23104,22.5625,0xae830-0xb4270,576-579
+c396_g4_packed_balanced,Size,578,(unused gap),alignment gap,,496,0.484375,,
+c396_g4_packed_balanced,Performance,583,serving_default_keras_tensor:0,model input,NHWC,691200,675.0,0x0-0xa8c00,0-667
+c396_g4_packed_balanced,Performance,583,st_yolo_x_1/stack2_dw_relu6_1/Relu6;st_yolo_x_1/stack2_dw_bn,stitched cut,NHCWB16,115200,112.5,0xa8c00-0xc4e00,176-713
+c396_g4_packed_balanced,Performance,583,tile_r0c2/t376,tile activation,NHCWB16,92416,90.25,0xcc600-0xe2f00,580-583
+c396_g4_packed_balanced,Performance,583,tile_r0c2/t377,tile activation,NHCWB16,92416,90.25,0xe2f00-0xf9800,582-585
+c396_g4_packed_balanced,Performance,583,row_0,row of tiles being joined,NHCWB16,30720,30.0,0xc4e00-0xcc600,576-711
+c396_g4_packed_balanced,Performance,583,WB_single_2064_op291,compiler buffer,Unknown,2064,2.015625,0xf9800-0xfa010,581-583
+c396_g4_packed_balanced,Performance,583,WB_single_368_op292,compiler buffer,Unknown,368,0.359375,0xfa010-0xfa180,583-585

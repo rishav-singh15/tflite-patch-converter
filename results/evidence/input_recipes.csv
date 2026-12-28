@@ -1,0 +1,35 @@
+input,recipe
+constant_0,every value 0
+constant_127,every value 127
+constant_128,every value 128
+constant_255,every value 255
+checkerboard,((x + y) % 2) * 255
+horizontal_ramp,x * 255 // (W - 1)
+vertical_ramp,y * 255 // (H - 1)
+random_0,"default_rng(42), draw 0"
+random_1,"default_rng(42), draw 1"
+random_2,"default_rng(42), draw 2"
+random_3,"default_rng(42), draw 3"
+random_4,"default_rng(42), draw 4"
+random_5,"default_rng(42), draw 5"
+random_6,"default_rng(42), draw 6"
+random_7,"default_rng(42), draw 7"
+random_8,"default_rng(42), draw 8"
+random_9,"default_rng(42), draw 9"
+seam_points_high,"max impulses beside every seam and on the border, real-zero background"
+seam_points_low,"min impulses beside every seam and on the border, max background"
+seam_points_channel,"as seam_points_high, one channel per impulse"
+halo_points_high,max impulses on the farthest pixels each tile depends on
+halo_points_low,"min impulses on the farthest pixels each tile depends on, max background"
+halo_lines_high,"max lines through the farthest pixels, real-zero background"
+halo_lines_noise,"min/max noise on the same lines, default_rng(43) draw 0"
+seam_rows,max/min lines on both sides of every seam along height
+stripes_rows,alternating one-pixel max/min rows
+seam_columns,max/min lines on both sides of every seam along width
+stripes_columns,alternating one-pixel max/min columns
+near_zero_noise,"within 2 steps of real zero, default_rng(43) draw 1"
+extreme_noise,"only min and max, default_rng(43) draw 2"
+photo_astronaut,"astronaut.png sha256 88431cd9653c, centre crop, bilinear"
+photo_astronaut_small,"astronaut.png sha256 88431cd9653c, centre crop, bilinear"
+photo_camera,"camera.png sha256 b0793d2adda0, centre crop, bilinear"
+photo_camera_small,"camera.png sha256 b0793d2adda0, centre crop, bilinear"

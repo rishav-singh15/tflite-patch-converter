@@ -1,0 +1,23 @@
+# Tested together on Python 3.12.16, Linux x86-64. Wheels also exist for Apple Silicon (Python 3.12 and 3.13).
+# Converter and equivalence checks
+ai-edge-litert==2.5.0
+backports.strenum==1.2.8
+flatbuffers==26.12.11
+ml_dtypes==0.7.0
+numpy==2.4.6
+protobuf==7.37.1
+tqdm==4.70.2
+typing_extensions==4.16.0
+# Compiler
+ethos-u-vela==5.1.0
+# Tests
+iniconfig==2.3.1
+packaging==26.4
+pluggy==1.7.0
+Pygments==2.21.1
+pytest==9.2.0
+# Report and photo inputs
+charset-normalizer==3.5.3
+pillow==13.0.0
+pypdf==7.4.2
+reportlab==5.2.0
